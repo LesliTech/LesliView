@@ -1,0 +1,22 @@
+<div class="lesli-image-upload" x-data="{ preview: null }">
+    <%= form.label(attribute, label) %>
+    <div class="lesli-image-upload-preview">
+        <% if image.attached? && image.blob.persisted? %>
+            <%= image_tag(helpers.main_app.rails_blob_path(image, only_path: true), alt: label, "x-show": "!preview") %>
+        <% else %>
+            <span class="material-symbols-outlined" x-show="!preview" aria-hidden="true">image</span>
+        <% end %>
+        <img x-show="preview" x-cloak :src="preview" alt="<%= label %>">
+    </div>
+    <%= form.file_field(attribute, accept: "image/jpeg,image/png,image/webp",
+        class: "lesli-image-upload-input",
+        aria: { describedby: form.field_id(attribute, :help), invalid: form.object.errors[attribute].any? },
+        "x-on:change": "const file = $event.target.files[0]; preview = null; if (file) { const reader = new FileReader(); reader.onload = () => preview = reader.result; reader.readAsDataURL(file); }") %>
+    <p class="lesli-image-upload-help" id="<%= form.field_id(attribute, :help) %>"><%= help %></p>
+    <% form.object.errors.full_messages_for(attribute).each do |message| %>
+        <p class="lesli-image-upload-error" role="alert"><%= message %></p>
+    <% end %>
+    <% if image.attached? %>
+        <%= form.field_control_checkbox(remove_attribute, label: remove_label) %>
+    <% end %>
+</div>

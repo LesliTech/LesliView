@@ -18,6 +18,7 @@ require "lesli_view/charts/bar"
 require "lesli_view/components/tabs"
 require "lesli_view/components/panel"
 require "lesli_view/components/header"
+require "lesli_view/components/image_upload"
 require "lesli_view/components/toolbar"
 require "lesli_view/components/timeline"
 

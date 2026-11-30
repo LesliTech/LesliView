@@ -1,0 +1,41 @@
+@layer components {
+    .lesli-image-upload {
+        @apply mb-6 grid min-w-0 gap-3;
+    }
+
+    .lesli-image-upload-preview {
+        @apply flex h-28 w-56 max-w-full items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 p-4;
+    }
+
+    .lesli-image-upload-preview img {
+        @apply h-full w-full object-contain;
+    }
+
+    .lesli-image-upload-preview .material-symbols-outlined {
+        @apply text-4xl text-neutral-300;
+    }
+
+    .lesli-image-upload-input {
+        @apply block w-full min-w-0 max-w-lg cursor-pointer rounded-xl border border-neutral-300 bg-white p-2 text-sm text-neutral-600 transition focus-visible:border-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/10;
+    }
+
+    .lesli-image-upload-input::file-selector-button {
+        @apply mr-3 cursor-pointer rounded-lg border-0 bg-primary-soft px-4 py-2 text-sm font-medium text-primary-strong transition-colors;
+    }
+
+    .lesli-image-upload-input::file-selector-button:hover {
+        @apply bg-primary text-white;
+    }
+
+    .lesli-image-upload-input[aria-invalid="true"] {
+        @apply border-danger-400;
+    }
+
+    .lesli-image-upload-help {
+        @apply text-sm leading-5 text-neutral-500;
+    }
+
+    .lesli-image-upload-error {
+        @apply text-sm leading-5 text-danger-700;
+    }
+}

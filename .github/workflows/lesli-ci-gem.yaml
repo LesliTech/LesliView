@@ -16,6 +16,6 @@ jobs:
     name: "Test and build Ruby gem"
     uses: LesliTech/LesliActions/.github/workflows/lesli-ci-gem.yaml@master
     with:
-      ruby-version: "3.3.5"
+      ruby-version: "3.3"
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}

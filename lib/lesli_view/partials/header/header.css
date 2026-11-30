@@ -12,7 +12,7 @@
     }
 
     .lesli-application-header-logo {
-        @apply flex items-center [&_img]:h-12 [&_img]:w-auto;
+        @apply flex items-center [&_img]:h-12 [&_img]:w-auto [&_img]:max-w-48 [&_img]:object-contain;
     }
 
     .lesli-application-header-actions {

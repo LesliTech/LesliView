@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    lesli_view (1.1.7)
+    lesli_view (1.1.9)
       lexxy (~> 1.0.1)
       view_component (~> 4.24.0)
 
@@ -327,7 +327,7 @@ CHECKSUMS
   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
   lesli_assets (1.1.7) sha256=55ee8b9bf410ec27029c887f3b4bf36d754f6aa1c3e3d3c87ab9cfd319397bb1
   lesli_testing (1.4.2) sha256=961f439a50a8a7174cbf58e51bf83dd4dc41c438d57afa7a976378c7577a66a6
-  lesli_view (1.1.7)
+  lesli_view (1.1.9)
   lexxy (1.0.4) sha256=66f9453cf574095bab1e2020961e586821bf2861df0dac88e1c49b2f0efc939a
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203

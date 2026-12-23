@@ -15,7 +15,7 @@ class PaginationTest < Minitest::Test
         html = render_page(page: 2, pages: 3)
         assert_includes html, "Page 2 of 3"
         assert_includes html, "Showing 12 of 36 results"
-        links = Nokogiri::HTML.fragment(html).css("a[data-turbo-frame='_top']")
+        links = Nokogiri::HTML.fragment(html).css("a:not([data-turbo-frame])")
         assert_equal 2, links.size
         links.zip(%w[1 3]).each do |link, page|
             path, query = link["href"].split("?")

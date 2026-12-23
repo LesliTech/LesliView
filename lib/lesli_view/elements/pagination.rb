@@ -22,8 +22,7 @@ module LesliView
                 end
 
                 query = request.query_parameters.merge("page" => page)
-                link_to label, "#{request.path}?#{query.to_query}",
-                    class: "lesli-pagination-link", data: { turbo_frame: "_top" }
+                link_to label, "#{request.path}?#{query.to_query}", class: "lesli-pagination-link"
             end
         end
     end

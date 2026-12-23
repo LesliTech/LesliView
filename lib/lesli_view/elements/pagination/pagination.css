@@ -1,0 +1,22 @@
+@layer components {
+    .lesli-pagination {
+        @apply mt-6 flex flex-col gap-3 rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm text-neutral-600 shadow-sm sm:flex-row sm:items-center sm:justify-between;
+    }
+
+    .lesli-pagination-controls {
+        @apply flex flex-wrap items-center justify-between gap-3 font-medium sm:justify-end;
+    }
+
+    .lesli-pagination-link,
+    .lesli-pagination-disabled {
+        @apply inline-flex h-9 items-center rounded-lg border px-3;
+    }
+
+    .lesli-pagination-link {
+        @apply border-neutral-300 bg-white text-neutral-700 transition hover:border-primary-muted hover:bg-primary-soft hover:text-primary-strong;
+    }
+
+    .lesli-pagination-disabled {
+        @apply cursor-not-allowed border-neutral-200 bg-neutral-50 text-neutral-400;
+    }
+}

@@ -1,0 +1,8 @@
+<nav class="lesli-pagination" aria-label="<%= t(".label") %>">
+    <p><%= t(".summary", count: @results, total: @total) %></p>
+    <div class="lesli-pagination-controls">
+        <%= page_link(t(".previous"), @page - 1) %>
+        <span aria-current="page"><%= t(".page", page: @page, pages: @pages) %></span>
+        <%= page_link(t(".next"), @page + 1) %>
+    </div>
+</nav>

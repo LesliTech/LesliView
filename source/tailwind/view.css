@@ -49,6 +49,7 @@ Building a better future, one line of code at a time.
 @import "../../lib/lesli_view/components/toolbar/toolbar.css";
 @import "../../lib/lesli_view/elements/button/button.css";
 @import "../../lib/lesli_view/elements/table/table.css";
+@import "../../lib/lesli_view/elements/pagination/pagination.css";
 @import "../../lib/lesli_view/forms/form.css";
 @import "../../lib/lesli_view/charts/general/general.css";
 @import "../../lib/lesli_view/components/header/header.css";

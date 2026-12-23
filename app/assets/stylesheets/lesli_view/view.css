@@ -875,6 +875,83 @@ Building a better future, one line of code at a time.
     white-space: nowrap;
     border-width: 0;
   }
+  .lesli-pagination {
+    margin-top: calc(var(--spacing, 0.25rem) * 6);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing, 0.25rem) * 3);
+    border-radius: var(--radius-2xl, 1rem);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: var(--lesli-color-neutral-200);
+    background-color: var(--color-white, #fff);
+    padding-inline: calc(var(--spacing, 0.25rem) * 4);
+    padding-block: calc(var(--spacing, 0.25rem) * 3);
+    font-size: var(--text-sm, 0.875rem);
+    line-height: var(--tw-leading, var(--text-sm--line-height, calc(1.25 / 0.875)));
+    color: var(--lesli-color-neutral-600);
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    @media (width >= 40rem) {
+      flex-direction: row;
+    }
+    @media (width >= 40rem) {
+      align-items: center;
+    }
+    @media (width >= 40rem) {
+      justify-content: space-between;
+    }
+  }
+  .lesli-pagination-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--spacing, 0.25rem) * 3);
+    --tw-font-weight: var(--font-weight-medium, 500);
+    font-weight: var(--font-weight-medium, 500);
+    @media (width >= 40rem) {
+      justify-content: flex-end;
+    }
+  }
+  .lesli-pagination-link, .lesli-pagination-disabled {
+    display: inline-flex;
+    height: calc(var(--spacing, 0.25rem) * 9);
+    align-items: center;
+    border-radius: var(--radius-lg, 0.5rem);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    padding-inline: calc(var(--spacing, 0.25rem) * 3);
+  }
+  .lesli-pagination-link {
+    border-color: var(--lesli-color-neutral-300);
+    background-color: var(--color-white, #fff);
+    color: var(--lesli-color-neutral-700);
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function, cubic-bezier(0.4, 0, 0.2, 1)));
+    transition-duration: var(--tw-duration, var(--default-transition-duration, 150ms));
+    &:hover {
+      @media (hover: hover) {
+        border-color: var(--lesli-color-primary-muted);
+      }
+    }
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--lesli-color-primary-soft);
+      }
+    }
+    &:hover {
+      @media (hover: hover) {
+        color: var(--lesli-color-primary-strong);
+      }
+    }
+  }
+  .lesli-pagination-disabled {
+    cursor: not-allowed;
+    border-color: var(--lesli-color-neutral-200);
+    background-color: var(--lesli-color-neutral-50);
+    color: var(--lesli-color-neutral-400);
+  }
   .lesli-form-field {
     margin-bottom: calc(var(--spacing, 0.25rem) * 4);
   }

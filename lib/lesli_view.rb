@@ -26,6 +26,7 @@ require "lesli_view/components/timeline"
 # loading elements
 require "lesli_view/elements/empty"
 require "lesli_view/elements/table"
+require "lesli_view/elements/pagination"
 require "lesli_view/elements/avatar"
 require "lesli_view/elements/button"
 

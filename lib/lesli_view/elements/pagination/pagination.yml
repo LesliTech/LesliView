@@ -1,0 +1,12 @@
+en:
+  label: "Pagination"
+  summary: "Showing %{count} of %{total} results"
+  previous: "Previous"
+  page: "Page %{page} of %{pages}"
+  next: "Next"
+es:
+  label: "Paginación"
+  summary: "Mostrando %{count} de %{total} resultados"
+  previous: "Anterior"
+  page: "Página %{page} de %{pages}"
+  next: "Siguiente"

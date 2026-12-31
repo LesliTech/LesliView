@@ -13,6 +13,7 @@
 
     .lesli-tabs-horizontal-navigation {
         @apply overflow-x-auto;
+        box-shadow: inset 0 -1px var(--lesli-color-neutral-200);
     }
 
     .lesli-tabs-vertical-list {
@@ -20,26 +21,34 @@
     }
 
     .lesli-tabs-horizontal-list {
-        @apply inline-flex min-w-max items-center gap-1 rounded-lg border border-neutral-200 bg-white p-1;
+        @apply flex min-w-max gap-3 sm:gap-6;
     }
 
     .lesli-tabs-tab {
-        @apply inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-md px-3 py-1 text-[0.8125rem] font-medium leading-5 motion-safe:transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary pointer-coarse:min-h-11;
-    }
-
-    .lesli-tabs-vertical-tab {
-        @apply w-full [overflow-wrap:anywhere] text-left;
+        @apply inline-flex cursor-pointer items-center leading-5 motion-safe:transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary;
     }
 
     .lesli-tabs-horizontal-tab {
-        @apply justify-center whitespace-nowrap;
+        @apply relative min-h-12 justify-center gap-2 whitespace-nowrap px-0.5 text-sm font-semibold text-neutral-600 hover:text-primary sm:min-h-14;
     }
 
-    .lesli-tabs-active {
+    .lesli-tabs-horizontal-tab.lesli-tabs-active {
+        @apply text-primary;
+    }
+
+    .lesli-tabs-horizontal-tab.lesli-tabs-active::after {
+        @apply absolute inset-x-0 bottom-0 h-[3px] rounded-full bg-current content-[''];
+    }
+
+    .lesli-tabs-vertical-tab {
+        @apply w-full min-h-9 gap-1.5 rounded-md px-3 py-1 text-left text-[0.8125rem] font-medium [overflow-wrap:anywhere] pointer-coarse:min-h-11;
+    }
+
+    .lesli-tabs-vertical-tab.lesli-tabs-active {
         @apply bg-primary-soft text-primary-strong ring-1 ring-inset ring-primary-muted;
     }
 
-    .lesli-tabs-inactive {
+    .lesli-tabs-vertical-tab.lesli-tabs-inactive {
         @apply text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900;
     }
 

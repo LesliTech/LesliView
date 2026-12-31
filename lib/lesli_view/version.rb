@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
 module LesliView
-    VERSION = "1.1.12"
-    BUILD = "1798740212"
+    VERSION = "1.1.13"
+    BUILD = "1798745202"
 end

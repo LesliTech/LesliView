@@ -24,9 +24,9 @@
 
 Block content is rendered in the page-actions group. The back action targets the top Turbo frame, and visible actions include accessible labels.
 
-The title and actions remain in two top-aligned columns. The title section uses
-the available width while the actions section keeps the width required by its
-content.
+The title and actions are vertically centered and wrap on narrow screens. Titles
+use 20 px on mobile and 24 px from the small breakpoint. Back buttons and
+actions align at 36 px, or 44 px with a coarse pointer.
 
 ## Component files
 

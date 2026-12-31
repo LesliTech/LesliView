@@ -4,7 +4,7 @@
     }
 
     .lesli-notifications-message {
-        @apply my-1 break-words rounded-lg border px-4 py-3 text-center text-sm font-medium shadow-md;
+        @apply my-1 break-words rounded-lg border px-4 py-3 text-center text-sm font-medium shadow-sm;
         animation: lesli-view-notification-fade-out 5s forwards;
 
         @media (prefers-reduced-motion: reduce) {

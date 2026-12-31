@@ -1,5 +1,6 @@
 <div class="preview-columns">
-  <section>
+  <section class="preview-card">
+    <h2>Actions</h2>
     <% %i[primary info success warning danger].each do |variant| %>
       <% options = variant == :primary ? {} : { variant => true } %>
       <div class="preview-row">
@@ -18,6 +19,15 @@
         <%= render LesliView::Elements::Button.new(size.delete_prefix("is-").humanize, icon: "add", css_class: size) %>
       <% end %>
     </div>
+    <h2>Form examples</h2>
+    <div class="preview-row">
+      <% ComponentsController::FORM_EXAMPLES.each do |key, name| %>
+        <%= render LesliView::Elements::Button.new(name, url: components_path(form: key), solid: false, small: true) %>
+      <% end %>
+    </div>
   </section>
-  <%= render "fields", scope: :sample %>
+  <section class="preview-card">
+    <h2>Invoice details</h2>
+    <%= render "fields", scope: :sample %>
+  </section>
 </div>

@@ -1,9 +1,9 @@
 PATH
   remote: .
   specs:
-    lesli_view (1.1.11)
+    lesli_view (1.1.12)
       lexxy (~> 1.0.1)
-      view_component (~> 4.24.0)
+      view_component (~> 4.25.0)
 
 GEM
   remote: https://rubygems.org/
@@ -107,7 +107,7 @@ GEM
       reline (>= 0.4.2)
     json (3.3.2)
     language_server-protocol (3.17.0.6)
-    lesli_assets (1.1.10)
+    lesli_assets (1.1.12)
       tailwindcss-ruby (~> 4.0)
       termline (~> 1.1.0)
     lesli_testing (1.4.3)
@@ -213,7 +213,7 @@ GEM
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
       tsort
-    regexp_parser (2.14.1)
+    regexp_parser (2.14.2)
     reline (0.8.0)
       io-console (~> 0.9)
     rexml (3.5.3)
@@ -274,7 +274,7 @@ GEM
     unicode-emoji (4.3.0)
     uri (1.1.4)
     useragent (0.16.11)
-    view_component (4.24.0)
+    view_component (4.25.0)
       actionview (>= 7.1.0)
       activesupport (>= 7.1.0)
       prism (>= 1.0)
@@ -329,9 +329,9 @@ CHECKSUMS
   irb (1.19.0) sha256=55ee56acbdd6c9fe06a2e6909f46a24e5c41f45f16906bab04e8049cf46f1d27
   json (3.3.2) sha256=c0bb984ea82012f44b89384d10769b0898030c1068acc5f1cd1b4f2d7ff17759
   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
-  lesli_assets (1.1.10) sha256=3d6400fa7016cc097b993adb95d557582a7a9cc86b0648d739d0a210c5b5be7e
+  lesli_assets (1.1.12) sha256=dc0dfe9160230c6901a00660c9b4f2ad1957fb445c85315e494a8fd80f87b566
   lesli_testing (1.4.3) sha256=71cec7b314c0753312d9903c0d5614ed973464ddb4a534b2908b972ffea09785
-  lesli_view (1.1.11)
+  lesli_view (1.1.12)
   lexxy (1.0.7) sha256=6974a643c25583b8a3eaa0a32abf99f0fabcdc91856a8e534fdfd0eadb8ecc40
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
@@ -368,7 +368,7 @@ CHECKSUMS
   rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
   rbs (4.4.1) sha256=8a2a1d5c601d2e20561d3a9925a9eb8cdca6480fde5b6ed022e4c325cf3c539a
   rdoc (8.2.0) sha256=c5dd59a5bec8d5eb2fda9e1de9fa9613576039ee42eaf73d209e2fb6cc67d70c
-  regexp_parser (2.14.1) sha256=5e75cc27cef496d3fb4a9e7439a7c7e49e0d9cf4e0eaa139e2a47d428b4fcdbb
+  regexp_parser (2.14.2) sha256=a4b88f2b4b13ecdda4d5a508abcb509cf7ae1bb0a9a09c38e6aef2bb160e140b
   reline (0.8.0) sha256=20788797551cb692dfb7a6b7e2b7e4de8560f31ba96c13582b359c5851f59837
   rexml (3.5.3) sha256=ba00c7031849b0b8a9f5d950da713c806fef2aee7e74e8f44f1320d9b261d510
   rubocop (1.93.0) sha256=cb675628d17fe21dfab42f84848040ca2785c22ee4df41c888bfc404f3e74684
@@ -395,7 +395,7 @@ CHECKSUMS
   unicode-emoji (4.3.0) sha256=11c02fa73290378c066bb0562cd4c87d8e1b706fbbe0059ca12746a4244de8ce
   uri (1.1.4) sha256=06e7fcaad4d0798128e6e083cd41f73fcfcc2e287b69bbcdabd8a61b01dc5099
   useragent (0.16.11) sha256=700e6413ad4bb954bb63547fa098dddf7b0ebe75b40cc6f93b8d54255b173844
-  view_component (4.24.0) sha256=03d47405cd63ea5c7154332b122cc24c50382b55e8f94eb2a269ce8ad73ae98a
+  view_component (4.25.0) sha256=c6acf5d257dded3c9afc3b3c4d10c92e06ec1ba42d382028d1f30e3efc41b1f5
   websocket-driver (0.9.2) sha256=e209b7fc987347ece48aec8ef724f6281ae8d3c540bf018f2cfb84923339f576
   websocket-extensions (0.3.0) sha256=1492aabd79218294b564e67e9ee6a90abdac1a2981d35a49848bbc39754f0752
   zeitwerk (2.8.4) sha256=f400b6ff8361e23f594b17853d8a122a18a48666c8e7f68213db426b3b2681d2

@@ -6,106 +6,51 @@ module LesliView
             end
 
             def field_control_checkbox(attribute, label: nil, message: nil, category: nil, icon: nil, horizontal: false, **options)
-                label_text = label.presence || attribute.to_s.humanize
-                checkbox_html = check_box(attribute, options, true, false)
-                control_html = @template.content_tag(:label, class: "lesli-form-checkbox-label") do
-                    @template.safe_join([
-                        checkbox_html,
-                        @template.content_tag(:span, label_text)
-                    ])
+                labeled_field(attribute, options, label: false, message:, category:, horizontal:, icon: nil) do |html|
+                    @template.content_tag(:label, class: "lesli-form-checkbox-label") do
+                        @template.safe_join([
+                            check_box(attribute, html, true, false),
+                            @template.content_tag(:span, label.presence || attribute.to_s.humanize)
+                        ])
+                    end
                 end
-
-                field_control_builder(
-                    control_html: control_html,
-                    message_text: message,
-                    category: category,
-                    horizontal: horizontal
-                )
             end
 
             def field_control_password(attribute, label: nil, message: nil, category: nil, icon: nil, horizontal: false, **options)
-                label_html = label(attribute, label)
-                control_html = password_field(attribute, options)
-
-                field_control_builder(
-                    label_html: label_html,
-                    control_html: control_html,
-                    message_text: message,
-                    category: category,
-                    icon: icon,
-                    horizontal: horizontal
-                )
+                labeled_field(attribute, options, label:, message:, category:, horizontal:, icon:) do |html|
+                    password_field(attribute, html)
+                end
             end
 
             def field_control_text(attribute, label: nil, message: nil, category: nil, icon: nil, horizontal: false, **options)
-                label_html = label(attribute, label)
-                control_html = text_field(attribute, options)
-
-                field_control_builder(
-                    label_html: label_html,
-                    control_html: control_html,
-                    message_text: message,
-                    category: category,
-                    icon: icon,
-                    horizontal: horizontal
-                )
+                labeled_field(attribute, options, label:, message:, category:, horizontal:, icon:) do |html|
+                    text_field(attribute, html)
+                end
             end
 
             def field_control_email(attribute, label: nil, message: nil, category: nil, icon: nil, horizontal: false, **options)
-                label_html = label(attribute, label)
-                control_html = email_field(attribute, options)
+                labeled_field(attribute, options, label:, message:, category:, horizontal:, icon:) do |html|
+                    email_field(attribute, html)
+                end
+            end
 
-                field_control_builder(
-                    label_html: label_html,
-                    control_html: control_html,
-                    message_text: message,
-                    category: category,
-                    horizontal: horizontal,
-                    icon: icon
-                )
+            def field_control_textarea(attribute, label: nil, message: nil, category: nil, icon: nil, horizontal: false, **options)
+                labeled_field(attribute, options, label:, message:, category:, horizontal:, icon:) do |html|
+                    text_area(attribute, html)
+                end
+            end
+
+            def field_control_textarea_rich(attribute, label: nil, message: nil, category: nil, icon: nil, horizontal: false, **options)
+                labeled_field(attribute, options, label:, message:, category:, horizontal:, icon:) do |html|
+                    rich_textarea(attribute, html)
+                end
             end
 
             def field_control_select(attribute, choices, label: nil, message: nil, category: nil, icon: nil, horizontal: false, humanize: true, options: {}, html_options: {})
                 choices = choices.map { |text, value| [text.to_s.humanize, value] } if humanize
-                label_html = label(attribute, label)
-                select_html = select(attribute, choices, options, html_options)
-
-                field_control_builder(
-                    label_html: label_html,
-                    control_html: @template.content_tag(:div, select_html, class: "lesli-form-select-wrapper"),
-                    message_text: message,
-                    category: category,
-                    icon: icon,
-                    horizontal: horizontal
-                )
-            end
-
-            def field_control_textarea(attribute, label: nil, message: nil, category: nil, icon: nil, horizontal: false, **options)
-                label_html = label == false ? nil : label(attribute, label)
-                control_html = text_area(attribute, options)
-
-                field_control_builder(
-                    label_html: label_html,
-                    control_html: control_html,
-                    message_text: message,
-                    category: category,
-                    horizontal: horizontal,
-                    icon: icon
-                )
-            end
-
-            def field_control_textarea_rich(attribute, label: nil, message: nil, category: nil, icon: nil, horizontal: false, **options)
-                label_html = label == false ? nil : label(attribute, label)
-                control_html = rich_textarea(attribute, options)
-
-                field_control_builder(
-                    label_html: label_html,
-                    control_html: control_html,
-                    message_text: message,
-                    category: category,
-                    horizontal: horizontal,
-                    icon: icon
-                )
+                labeled_field(attribute, html_options, label:, message:, category:, horizontal:, icon:) do |html|
+                    @template.content_tag(:div, select(attribute, choices, options, html), class: "lesli-form-select-wrapper")
+                end
             end
 
             # Backward-compatible shorthand used by older Lesli forms.
@@ -156,28 +101,56 @@ module LesliView
                 icon: nil,
                 &block
             )
-                field_classes = merge_css_classes("lesli-form-field", horizontal && "is-horizontal", css_category(category))
-                control_classes = merge_css_classes("lesli-form-control", icon.present? && "has-icon")
-                captured_control = block_given? ? @template.capture(&block) : control_html
-
-                @template.content_tag(:div, class: field_classes) do
-                    content = []
-                    content << @template.content_tag(:div, label_html, class: "lesli-form-label-wrapper") if label_html.present?
-                    content << @template.content_tag(:div, class: "lesli-form-field-body") do
-                        body = []
-                        body << @template.content_tag(:div, class: control_classes) do
-                            @template.safe_join([captured_control, icon_html(icon)].compact)
-                        end
-                        if message_text.present?
-                            body << @template.content_tag(:p, message_text, class: merge_css_classes("lesli-form-help", css_category(category)))
-                        end
-                        @template.safe_join(body)
-                    end
-                    @template.safe_join(content)
-                end
+                control = block_given? ? @template.capture(&block) : control_html
+                render_field(label_html, control, message: message_text, category:, horizontal:, icon:)
             end
 
             private
+
+            def labeled_field(attribute, options, label:, message:, category:, horizontal:, icon:)
+                html = options.symbolize_keys
+                if object.respond_to?(:errors) && object.errors[attribute].present?
+                    category = :danger
+                    message = message.presence || object.errors.full_messages_for(attribute).to_sentence
+                end
+
+                # Rails prefixes both the input and the label with the form namespace.
+                label_options = html[:id] ? { for: html[:id] } : {}
+                label_html = label(attribute, label, label_options) unless label == false
+                if message.present?
+                    message_id = html[:id] ? [@options[:namespace], html[:id], "help"].compact.join("_") : field_id(attribute, :help)
+                end
+                describe_control(html, message_id, css_category(category) == "is-danger")
+                render_field(label_html, yield(html), message:, message_id:, category:, horizontal:, icon:)
+            end
+
+            def describe_control(html, message_id, invalid)
+                return unless message_id || invalid
+
+                aria = (html[:aria] || {}).symbolize_keys
+                if message_id
+                    ids = [html.delete(:"aria-describedby"), aria[:describedby], message_id]
+                    aria[:describedby] = ids.flatten.compact.join(" ").split.uniq.join(" ")
+                end
+                aria[:invalid] = true if invalid && !html.key?(:"aria-invalid")
+                html[:aria] = aria
+            end
+
+            def render_field(label_html, control, message:, message_id: nil, category:, horizontal:, icon:)
+                classes = merge_css_classes("lesli-form-field", ("is-horizontal" if horizontal), css_category(category))
+                control_classes = merge_css_classes("lesli-form-control", ("has-icon" if icon.present?))
+                caption = @template.content_tag(:div, label_html, class: "lesli-form-label-wrapper") if label_html.present?
+                input = @template.content_tag(:div, class: control_classes) do
+                    @template.safe_join([control, icon_html(icon)].compact)
+                end
+                if message.present?
+                    help_class = merge_css_classes("lesli-form-help", css_category(category))
+                    help = @template.content_tag(:p, message, id: message_id, class: help_class)
+                end
+
+                body = @template.content_tag(:div, @template.safe_join([input, help].compact), class: "lesli-form-field-body")
+                @template.content_tag(:div, @template.safe_join([caption, body].compact), class: classes)
+            end
 
             def icon_html(icon_name)
                 return unless icon_name.present?
@@ -188,4 +161,4 @@ module LesliView
             end
         end
     end
-end  
+end

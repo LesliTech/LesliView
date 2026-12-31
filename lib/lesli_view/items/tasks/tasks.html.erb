@@ -40,11 +40,6 @@ Building a better future, one line of code at a time.
             url: create_path
         ) do |form| %>
             <%= form.field_control_text :title %>
-            <% if task.errors[:title].any? %>
-                <p class="lesli-items-tasks-error">
-                    <%= task.errors.full_messages_for(:title).to_sentence %>
-                </p>
-            <% end %>
             <%= form.field_control_submit I18n.t(
                 "lesli.items.tasks_add",
                 default: "Add task"

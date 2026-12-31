@@ -40,22 +40,22 @@ Building a better future, one line of code at a time.
         multipart: true
     ) do |form| %>
         <div class="lesli-items-attachments-form">
-            <div>
-                <%= form.label(
-                    :file,
+            <div class="lesli-form-field">
+                <% errors = attachment.errors[:file] %>
+                <%= form.label(:file,
                     I18n.t("lesli.items.attachments_choose_file", default: "Choose a file"),
                     class: "lesli-items-attachments-label"
                 ) %>
-                <%= form.file_field(
-                    :file,
-                    required: true,
-                    accept: accepted_content_types,
-                    class: "lesli-items-attachments-input"
-                ) %>
-                <% if attachment.errors[:file].any? %>
-                    <p class="lesli-items-attachments-error">
-                        <%= attachment.errors[:file].to_sentence %>
-                    </p>
+                <div class="lesli-form-control">
+                    <%= form.file_field(:file,
+                        required: true,
+                        accept: accepted_content_types,
+                        class: "lesli-items-attachments-input",
+                        aria: { invalid: errors.any?, describedby: (form.field_id(:file, :error) if errors.any?) }
+                    ) %>
+                </div>
+                <% if errors.any? %>
+                    <p id="<%= form.field_id(:file, :error) %>" class="lesli-items-attachments-error"><%= errors.to_sentence %></p>
                 <% end %>
             </div>
 

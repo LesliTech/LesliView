@@ -40,11 +40,6 @@ Building a better future, one line of code at a time.
             url: create_path
         ) do |form| %>
             <%= form.field_control_textarea(:message, rows: 4) %>
-            <% if comment.errors[:message].any? %>
-                <p class="lesli-items-discussions-error">
-                    <%= comment.errors.full_messages_for(:message).to_sentence %>
-                </p>
-            <% end %>
             <%= form.field_control_submit I18n.t(
                 "lesli.items.discussions_add",
                 default: "Add comment"

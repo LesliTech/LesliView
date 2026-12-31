@@ -1,10 +1,14 @@
 @layer components {
     .lesli-image-upload {
-        @apply mb-4 grid min-w-0 gap-3;
+        @apply mb-4 min-w-0;
+    }
+
+    .lesli-image-upload .lesli-form-field {
+        @apply mb-0 max-w-lg;
     }
 
     .lesli-image-upload-preview {
-        @apply flex h-28 w-56 max-w-full items-center justify-center rounded-lg border border-neutral-200 bg-neutral-50 p-4;
+        @apply mb-3 flex h-28 w-56 max-w-full items-center justify-center rounded-lg border border-neutral-200 bg-neutral-50 p-4;
     }
 
     .lesli-image-upload-preview img {
@@ -20,10 +24,10 @@
     }
 
     .lesli-image-upload-help {
-        @apply text-xs leading-5 text-neutral-600;
+        @apply mt-1 text-xs leading-5 text-neutral-600;
     }
 
     .lesli-image-upload-error {
-        @apply text-sm leading-5 text-danger-700;
+        @apply mt-1 text-xs leading-5 text-danger-700;
     }
 }

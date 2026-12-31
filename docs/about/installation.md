@@ -53,7 +53,7 @@ inside `@apply`, including responsive and interaction variants:
 ```css
 @layer components {
     .lesli-panel-dialog {
-        @apply fixed w-full bg-white sm:max-w-2xl lg:max-w-3xl;
+        @apply fixed w-full bg-white sm:max-w-[32.5rem];
     }
 }
 ```
@@ -66,6 +66,8 @@ does not isolate CSS.
 
 Theme values remain global in LesliAssets. LesliView references that theme at
 build time and compiles independently into `lesli_view/view.css`.
+For a minified build, use the LesliAssets Tailwind builder that preserves
+`@import url("../lexxy.css")` so Propshaft can resolve the fingerprinted asset.
 
 ### Component file structure
 

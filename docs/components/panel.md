@@ -12,9 +12,21 @@
 
 The host must load Alpine.js, LesliView's panel styles and the `x-cloak` styling. Loading remote content through a Turbo Frame also requires Turbo.
 
-The panel occupies the available width on small screens and has a constrained width on larger screens. Its content scrolls vertically, while its title and close button remain at the top.
+The panel occupies the available width on small screens and uses a maximum width of 32.5rem (520 px at the default root size) from the small breakpoint. Its content scrolls vertically, while its title and close button remain at the top.
 
-Opening the panel focuses its close button. The close button, Escape key and optional overlay dismiss it and restore focus to the opening control. The dialog is labelled by its title and uses `aria-modal` according to `overlay:`. The component does not implement a focus trap.
+Opening the panel focuses its close button. The close button, Escape key and optional overlay dismiss it and restore focus to the opening control. The dialog is labelled by its title and uses `aria-modal` according to `overlay:`. With an overlay, Tab and Shift+Tab wrap between the first and last visible controls. Without one, keyboard navigation can leave the panel.
+
+Use the optional footer slot for persistent actions. A form can stay in the scrollable body.
+Associate the submit control with its form using the HTML form ID.
+
+```erb
+<%= render LesliView::Components::Panel.new("Edit invoice", "invoice") do |panel| %>
+    <%= render "form", invoice: @invoice %>
+    <% panel.with_footer do %>
+        <%= submit_tag "Save", form: "invoice-form", class: "lesli-form-button is-primary" %>
+    <% end %>
+<% end %>
+```
 
 Use distinct panel identifiers when rendering several panels on one page. The outer element uses `<identifier>-panel` as its DOM ID; the identifier itself is the event name.
 

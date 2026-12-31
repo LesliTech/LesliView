@@ -12,7 +12,17 @@ LesliView overrides common Rails builder methods to add the classes required by 
 <%= form.submit "Save" %>
 ```
 
-Existing `class:` values are merged with the Lesli class. The password helper retains the bound object's current value unless the caller explicitly supplies `value:`; consider the security implications before using it for credential forms.
+Prefer the complete field helpers for automatic external labels. Low-level inputs stay
+unwrapped for explicit labels and custom groups. Text, numeric, email, telephone,
+URL, search, date, time, file, textarea and select helpers share the white
+control surface. Radio buttons and checkboxes use the account accent. Native HTML
+autocomplete, disabled, readonly and submission options pass through to Rails.
+
+Existing `class:` values are merged with the Lesli class. Password fields use
+Rails defaults. Use the appropriate `autocomplete:` attribute for login and
+password creation. Read-only values remain selectable and are submitted.
+Disabled controls use a stronger muted background and are omitted from the
+submission.
 
 `text_editor(method)` renders a hidden input with a Trix toolbar and editor. Use
 `field_control_textarea` for plain text and `field_control_textarea_rich` when

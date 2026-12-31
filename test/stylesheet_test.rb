@@ -14,8 +14,16 @@ class StylesheetTest < Minitest::Test
         refute_includes css, "var(--color-sky-"
         refute_includes css, "var(--color-blue-"
         assert_includes css, ".lesli-panel-dialog"
-        assert_includes css, "@media (pointer: coarse)"
-        assert_includes css, "@media (prefers-reduced-motion: reduce)"
+        refute_includes css, '.lesli-form-surface'
+        assert_includes css, '.lesli-form-label'
+        assert_includes css, '.lesli-form-control lexxy-editor'
+        assert_includes css, '.lesli-form-control lexxy-toolbar'
+        assert_includes css, '--lexxy-toolbar-button-size'
+
+        assert_includes css, '.lesli-panel-footer'
+        assert_includes css, 'url("../lexxy.css")'
+        assert_match(/@media\s*\(pointer:\s*coarse\)/, css)
+        assert_match(/@media\s*\(prefers-reduced-motion:\s*reduce\)/, css)
         assert_includes css, ".lesli-button.is-loading"
         assert_includes css, ".lesli-table mark.is-success"
         refute_includes css, "var(--color-slate-"
@@ -24,7 +32,7 @@ class StylesheetTest < Minitest::Test
         refute_match(/\.flex-col\s*\{/, css)
         assert_includes css, ".lesli-timeline-entry:last-child .lesli-timeline-connector"
         assert_includes css, ".lesli-navigation-sidebar-mobile[open] .lesli-navigation-sidebar-chevron"
-        assert_includes css, "@media (width >= 40rem)"
-        assert_match(/max-width: var\(--container-2xl(?:,|\))/, css)
+        assert_match(/@media\s*\((?:width\s*>=|min-width:)\s*40rem\)/, css)
+        assert_match(/max-width:\s*var\(--container-2xl(?:,|\))/, css)
     end
 end

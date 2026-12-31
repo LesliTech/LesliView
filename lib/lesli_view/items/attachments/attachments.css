@@ -4,19 +4,19 @@
     }
 
     .lesli-items-attachments-form {
-        @apply grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(12rem,0.35fr)_auto] lg:items-end;
-    }
-
-    .lesli-items-attachments-label {
-        @apply mb-1 block text-sm font-medium text-neutral-700;
+        @apply grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(12rem,0.35fr)_auto] lg:items-start;
     }
 
     .lesli-items-attachments-form .lesli-form-field {
         @apply mb-0;
     }
 
+    .lesli-items-attachments-form .lesli-form-field:last-child {
+        @apply mt-0 lg:mt-[1.625rem];
+    }
+
     .lesli-items-attachments-error {
-        @apply mt-2 text-sm text-danger-600;
+        @apply mt-1 text-xs text-danger-700;
     }
 
     .lesli-items-attachments-divider {

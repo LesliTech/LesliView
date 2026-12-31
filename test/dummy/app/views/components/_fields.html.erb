@@ -1,7 +1,21 @@
 <%= form_with scope: scope, url: components_path, method: :get, builder: LesliView::Forms::Builder do |form| %>
-  <%= form.field_control_text :client, placeholder: "Client name", icon: "person" %>
-  <%= form.field_control_select :currency, [["USD", "USD"], ["GTQ", "GTQ"]], humanize: false %>
-  <%= form.field_control_email :email, value: "example", category: :danger, message: "Enter a valid email address.", aria: { invalid: true } %>
-  <%= form.field_control_checkbox :receipt, label: "Send receipt" %>
-  <%= form.field_control_textarea :notes, placeholder: "Payment terms" %>
+  <%= form.field_control_text :client, value: "Taller Norte", icon: "person", required: true, autocomplete: "organization" %>
+  <div class="preview-pair">
+    <%= form.field_control :amount, type: :number, value: "3200.00", step: "0.01", min: 0 %>
+    <%= form.field_control_select :currency, [["USD", "USD"], ["GTQ", "GTQ"]], humanize: false %>
+  </div>
+  <%= form.field_control :due_date, type: :date, value: "2026-12-27" %>
+  <%= form.field_control_email :email, value: "example", category: :danger, message: "Enter a valid email address.", autocomplete: "email" %>
+  <%= form.field_control_textarea :notes, placeholder: "Payment terms", rows: 3 %>
+  <%= form.field_control_checkbox :receipt, label: "Send receipt", checked: true %>
+  <% if scope == :sample %>
+    <%= form.field_control :reference, value: "INV-1047", readonly: true, message: "Assigned automatically." %>
+    <%= form.field_control :discount, value: "0%", disabled: true %>
+    <%= form.field_control :attachment, type: :file, accept: "application/pdf" %>
+    <%= form.fieldset "Payment method" do %>
+      <% %w[Transfer Card].each do |method| %>
+        <label><%= form.radio_button :payment, method, checked: method == "Transfer" %> <%= method %></label>
+      <% end %>
+    <% end %>
+  <% end %>
 <% end %>

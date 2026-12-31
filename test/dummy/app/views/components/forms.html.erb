@@ -1,0 +1,44 @@
+<% content_for :head do %>
+  <%= javascript_include_tag "lesli_assets/application", defer: true %>
+<% end %>
+<%= render LesliView::Layout::Container.new("form-preview") do %>
+  <div class="preview-<%= @example %>">
+    <%= render LesliView::Components::Header.new(ComponentsController::FORM_EXAMPLES.fetch(@example),
+      back: components_path(tab: "controls")) %>
+    <%= form_with scope: @example, url: components_path, builder: LesliView::Forms::Builder,
+          class: "preview-card", html: { onsubmit: "return false" } do |form| %>
+      <% if @example == "login" %>
+        <%= form.field_control_email :email, icon: "mail", required: true, autocomplete: "username", placeholder: "name@example.com" %>
+        <%= form.field_control_password :password, icon: "lock", required: true, autocomplete: "current-password" %>
+        <%= form.field_control_checkbox :remember, label: "Keep me signed in" %>
+        <%= form.field_control_submit "Sign in" %>
+      <% elsif @example == "customer" %>
+        <%= form.field_control :name, value: "Taller Norte", required: true %>
+        <div class="preview-pair">
+          <%= form.field_control_email :email, value: "contact@", message: "Enter a complete email address.", category: :danger %>
+          <%= form.field_control :phone, type: :tel, icon: "phone", autocomplete: "tel", placeholder: "+502" %>
+          <%= form.field_control_select :language, [["English", "en"], ["Español", "es"]] %>
+          <%= form.field_control :reference, value: "CLI-2048", readonly: true, message: "Assigned automatically." %>
+        </div>
+        <%= form.field_control :billing_contact, label: "Nombre de la persona responsable de recibir las facturas electrónicas de la organización" %>
+        <%= form.field_control_textarea_rich :notes, placeholder: "Add a note about this customer", message: "Visible to staff" %>
+        <%= form.field_control_submit "Save customer" %>
+      <% else %>
+        <% {
+          "Organization" => %i[name legal_name tax_number registration_number industry website email phone],
+          "Billing address" => %i[address suite city region postal_code country delivery_contact delivery_phone],
+          "Accounting" => %i[currency tax_rate payment_terms billing_cycle invoice_prefix next_invoice_number billing_email account_manager]
+        }.each do |title, fields| %>
+          <%= form.fieldset title do %>
+            <div class="preview-grid">
+              <% fields.each do |attribute| %>
+                <%= form.field_control attribute, disabled: attribute == :next_invoice_number %>
+              <% end %>
+            </div>
+          <% end %>
+        <% end %>
+        <%= form.field_control_submit "Save settings" %>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

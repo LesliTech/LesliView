@@ -2,30 +2,52 @@
 <% content_for :head do %>
   <%= javascript_include_tag "lesli_assets/application", defer: true %>
 <% end %>
+<%= render LesliView::Partials::Header.new(
+  home_url: components_path, home_label: "Lesli", actions_label: "Application",
+  navigation_label: "Billing", actions: [
+    { url: components_path, label: "Invoices", icon: "ri-file-list-3-line", active: @tab != "navigation" },
+    { url: components_path(tab: "navigation"), label: "Summary", icon: "ri-bar-chart-line", active: @tab == "navigation" }
+  ]
+) do |header| %>
+  <% header.with_logo { image_tag("lesli_assets/brand/app-logo.svg", alt: "Lesli") } %>
+<% end %>
+
 <%= render LesliView::Layout::Container.new("preview") do %>
+  <nav class="preview-path" aria-label="Breadcrumb">
+    <%= link_to "Billing", components_path %>
+    <span aria-hidden="true">/</span>
+    <strong aria-current="page">Invoices</strong>
+  </nav>
   <%= render LesliView::Components::Header.new("Invoices", "Accounts receivable · December 2026") do %>
     <%= render LesliView::Elements::Button.new("New invoice", icon: "add", dispatch: "invoice") %>
   <% end %>
 
-  <%= render LesliView::Components::Tabs.new do |tabs| %>
-    <% tabs.with_tab(title: "All invoices") do %>
-      <%= render "invoices" %>
-    <% end %>
-    <% tabs.with_tab(title: "Controls") do %>
-      <%= render "controls" %>
-    <% end %>
-    <% tabs.with_tab(title: "Navigation") do %>
-      <div class="preview-layout">
-        <%= render LesliView::Layout::NavigationSidebar.new(label: "Billing", items: [
-          { label: "Invoices", path: components_path, icon: "ri-file-list-3-line", count: 10, selected: true },
-          { label: "Overdue", path: components_path(status: "Overdue"), icon: "ri-time-line", count: 2 }
-        ]) %>
-        <%= render LesliView::Widgets::Count.new("Invoices", 10) %>
+  <div class="preview-layout">
+    <%= render LesliView::Layout::NavigationSidebar.new(label: "Saved views", items: @views) %>
+    <section class="preview-main" aria-label="Invoice workspace">
+      <%= render LesliView::Components::Tabs.new(active_tab: @tab) do |tabs| %>
+        <% tabs.with_tab(title: "All invoices") do %>
+          <%= render "invoices" %>
+        <% end %>
+        <% tabs.with_tab(title: "Controls") do %>
+          <%= render "controls" %>
+        <% end %>
+        <% tabs.with_tab(title: "Navigation") do %>
+          <div class="preview-columns">
+            <%= render LesliView::Widgets::Count.new("Invoices", @pagination[:total]) %>
+            <%= render LesliView::Widgets::Count.new("Pages", @pagination[:pages]) %>
+          </div>
+        <% end %>
+      <% end %>
+    </section>
+  </div>
+
+  <%= render LesliView::Components::Panel.new("New invoice", "invoice") do |panel| %>
+    <%= render "fields", scope: :invoice %>
+    <% panel.with_footer do %>
+      <div @dismiss-invoice="closePanel()">
+        <%= render LesliView::Elements::Button.new("Done", dispatch: "dismiss-invoice") %>
       </div>
     <% end %>
-  <% end %>
-
-  <%= render LesliView::Components::Panel.new("New invoice", "invoice") do %>
-    <%= render "fields", scope: :invoice %>
   <% end %>
 <% end %>

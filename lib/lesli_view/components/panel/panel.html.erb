@@ -4,7 +4,30 @@ panel_title_id = "#{id}-title"
 attributes = {
     id: "#{id}-panel",
     class: "lesli-panel",
-    "x-data": "{ open: false, trigger: null, openPanel() { this.trigger = document.activeElement; this.open = true; this.$nextTick(() => this.$refs.closeButton.focus()) }, closePanel() { this.open = false; this.$nextTick(() => this.trigger?.focus()) } }",
+    "x-data": "{
+        open: false,
+        trigger: null,
+        openPanel() {
+            this.trigger = document.activeElement
+            this.open = true
+            this.$nextTick(() => this.$refs.closeButton.focus())
+        },
+        closePanel() {
+            this.open = false
+            this.$nextTick(() => this.trigger?.focus())
+        },
+        wrapFocus(event) {
+            const controls = Array.from(event.currentTarget.querySelectorAll(
+                'a[href], button, input, select, textarea, summary, [tabindex], [contenteditable]'
+            )).filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && el.getClientRects().length)
+            const first = controls[0], last = controls.at(-1)
+            if (event.target === (event.shiftKey ? first : last)) {
+                event.preventDefault()
+                const target = event.shiftKey ? last : first
+                target.focus()
+            }
+        }
+    }",
     "x-cloak": true,
     "@#{id}.window": "openPanel()",
     "@keydown.escape.window": "if (open) closePanel()"
@@ -26,6 +49,7 @@ attributes = {
         class="lesli-panel-dialog"
         role="dialog"
         aria-modal="<%= overlay %>"
+        <% if overlay %>@keydown.tab="wrapFocus($event)"<% end %>
         aria-labelledby="<%= panel_title_id %>"
         x-show="open"
         x-transition:enter="lesli-panel-entering"
@@ -41,15 +65,18 @@ attributes = {
             <button
                 type="button"
                 class="lesli-panel-close"
-                aria-label="Close panel"
+                aria-label="<%= I18n.t('lesli_view.panel.close', default: 'Close panel') %>"
                 x-ref="closeButton"
                 @click="closePanel()">
-                <span class="material-symbols lesli-panel-icon" aria-hidden="true">arrow_forward_ios</span>
+                <span class="material-symbols lesli-panel-icon" aria-hidden="true">close</span>
             </button>
         </div>
 
         <div class="lesli-panel-content">
             <%= content %>
         </div>
+        <% if footer? %>
+            <footer class="lesli-panel-footer"><%= footer %></footer>
+        <% end %>
     </div>
 <% end %>

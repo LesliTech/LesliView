@@ -35,6 +35,8 @@ Building a better future, one line of code at a time.
 module LesliView
     module Components
         class Panel < ViewComponent::Base
+            renders_one :footer
+
             attr_reader :id, :title, :overlay
         
             def initialize(title, id="panel", overlay:true)

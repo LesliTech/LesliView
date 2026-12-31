@@ -11,7 +11,7 @@
   <% @invoices.each do |(client, status, amount), index| %>
     <% table.with_row do |row| %>
       <% row.with_cell do %><strong><%= client %></strong><small>Account <%= 205 + index %></small><% end %>
-      <% row.with_cell do %>INV-<%= 1048 - index %><% end %>
+      <% row.with_cell do %><code>INV-<%= 1048 - index %></code><% end %>
       <% row.with_cell do %>Dec <%= 28 - index %>, 2026<% end %>
       <% row.with_cell do %><mark class="is-<%= @statuses.fetch(status) %>"><%= status %></mark><% end %>
       <% row.with_cell(align: :right) do %><%= number_to_currency(amount) %><% end %>

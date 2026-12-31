@@ -11,7 +11,7 @@
                     class: class_names("lesli-application-header-action",
                         "is-active": action[:active], "is-danger": action[:danger]),
                     aria: { label: action.fetch(:label), current: action[:active] ? "page" : nil },
-                    title: action.fetch(:label), data: action[:data] do %>
+                    data: action[:data] do %>
                     <i class="<%= class_names(action.fetch(:icon), "lesli-application-header-icon", "is-highlighted": action[:highlighted]) %>" aria-hidden="true"></i>
                     <% if action[:count].to_i.positive? %>
                         <span class="lesli-application-header-count" aria-hidden="true">

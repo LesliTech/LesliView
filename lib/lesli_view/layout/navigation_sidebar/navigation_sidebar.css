@@ -1,6 +1,6 @@
 @layer components {
     .lesli-navigation-sidebar-link {
-        @apply flex min-h-11 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary;
+        @apply flex min-h-11 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary;
     }
 
     .lesli-navigation-sidebar-active {
@@ -16,7 +16,7 @@
     }
 
     .lesli-navigation-sidebar-label {
-        @apply min-w-0 flex-1 truncate;
+        @apply min-w-0 flex-1 [overflow-wrap:anywhere];
     }
 
     .lesli-navigation-sidebar-description {
@@ -40,7 +40,7 @@
     }
 
     .lesli-navigation-sidebar-selected-label {
-        @apply truncate;
+        @apply [overflow-wrap:anywhere];
     }
 
     .lesli-navigation-sidebar-chevron {

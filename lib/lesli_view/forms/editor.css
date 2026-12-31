@@ -1,0 +1,43 @@
+@layer components {
+    /* Lexxy owns sizing for explicit rows, overflow menus and formatting tools. */
+    .lesli-form-control lexxy-editor {
+        --lexxy-color-canvas: var(--color-white);
+        --lexxy-color-ink: var(--lesli-color-neutral-900);
+        --lexxy-color-ink-lighter: var(--lesli-color-neutral-200);
+        --lexxy-color-ink-lightest: var(--lesli-color-neutral-100);
+        --lexxy-color-selected: var(--lesli-color-primary-soft);
+        --lexxy-color-selected-hover: var(--lesli-color-primary-muted);
+        --lexxy-focus-ring-color: var(--lesli-color-primary);
+        --lexxy-editor-padding: 0.75rem;
+        --lexxy-toolbar-padding: 0.25rem;
+        /* Leave room for the dropdowns Lexxy keeps visible at larger text sizes. */
+        --lexxy-toolbar-button-size: min(1.875rem, 32px);
+
+        @apply block w-full p-0 leading-6;
+
+        &:not([rows]) {
+            --lexxy-editor-rows: 10rem;
+        }
+
+        @media (pointer: coarse) {
+            --lexxy-toolbar-button-size: min(2.5rem, 40px);
+        }
+    }
+
+    .lesli-form-control lexxy-toolbar {
+        --lexxy-toolbar-icon-size: min(1.0625rem, 20px);
+        @apply text-neutral-700;
+    }
+
+    .lesli-form-control lexxy-toolbar .lexxy-editor__toolbar-button {
+        @apply rounded bg-transparent focus-visible:outline-2 focus-visible:outline-primary;
+
+        &:hover:where(:not([aria-disabled="true"], :disabled)) {
+            @apply bg-neutral-100;
+        }
+
+        &:is([aria-pressed="true"], [aria-expanded="true"]) {
+            @apply bg-primary-soft text-primary-strong;
+        }
+    }
+}

@@ -16,11 +16,27 @@
     }
 
     .lesli-table td {
-        @apply h-11 border-b border-neutral-100 px-4 py-2 align-middle;
+        @apply h-11 border-b border-neutral-200/70 px-4 py-2 align-middle;
+    }
+
+    .lesli-table .lesli-button.is-icon-only.is-outlined.is-primary {
+        @apply border-transparent bg-transparent text-neutral-600 hover:border-neutral-300 hover:bg-white hover:text-primary;
     }
 
     .lesli-table td:has(.lesli-button.is-icon-only) {
-        @apply pointer-coarse:py-1.5;
+        @apply py-1 pointer-coarse:py-1.5;
+    }
+
+    .lesli-table td:has(> small) {
+        @apply h-14;
+    }
+
+    .lesli-table code {
+        @apply rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-[0.8125rem] text-neutral-700;
+    }
+
+    .lesli-table input[type="checkbox"] {
+        @apply size-4 align-middle accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
     }
 
     .lesli-table tbody tr:last-child td {
@@ -35,7 +51,7 @@
         @apply motion-safe:transition-colors hover:bg-neutral-100;
     }
 
-    .lesli-table tbody tr[aria-selected="true"] {
+    .lesli-table tbody tr:is([aria-selected="true"], :has(> td input[type="checkbox"]:checked)) {
         @apply bg-primary-soft text-primary-strong;
     }
 
@@ -77,7 +93,7 @@
     }
 
     .lesli-table mark:is(.is-info, .is-success, .is-warning, .is-danger) {
-        @apply inline-flex items-center whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium;
+        @apply inline-flex items-center whitespace-nowrap rounded px-2 py-0.5 text-xs font-medium;
     }
 
     .lesli-table tbody .lesli-table__row--danger,

@@ -1,6 +1,14 @@
 require "minitest/autorun"
 
 class StylesheetTest < Minitest::Test
+    def test_header_actions_and_navigation_share_the_control_font
+        css = File.read(File.expand_path("../app/assets/stylesheets/lesli_view/view.css", __dir__))
+        controls = css[/a:where\(([^)]+)\)\s*\{\s*font-family:\s*"?OpenSans/, 1]
+
+        assert_includes controls, ".lesli-application-header-action"
+        assert_includes controls, ".lesli-application-header-links a"
+    end
+
     def test_compiled_styles_use_the_global_theme_without_prefixed_copies
         css = File.read(File.expand_path("../app/assets/stylesheets/lesli_view/view.css", __dir__))
 

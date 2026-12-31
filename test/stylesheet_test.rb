@@ -14,6 +14,11 @@ class StylesheetTest < Minitest::Test
         refute_includes css, "var(--color-sky-"
         refute_includes css, "var(--color-blue-"
         assert_includes css, ".lesli-panel-dialog"
+        assert_includes css, "@media (pointer: coarse)"
+        assert_includes css, "@media (prefers-reduced-motion: reduce)"
+        assert_includes css, ".lesli-button.is-loading"
+        assert_includes css, ".lesli-table mark.is-success"
+        refute_includes css, "var(--color-slate-"
         refute_includes css, ".lesliview"
         refute_match(/\.(?:flex|grid|hidden|text-sm)\s*\{/, css)
         refute_match(/\.flex-col\s*\{/, css)

@@ -4,11 +4,11 @@
     }
 
     .lesli-tabs-vertical {
-        @apply flex items-start gap-6;
+        @apply flex items-start gap-4 sm:gap-6;
     }
 
     .lesli-tabs-vertical-navigation {
-        @apply w-48 shrink-0;
+        @apply w-48 max-w-[42%] shrink-0;
     }
 
     .lesli-tabs-horizontal-navigation {
@@ -16,35 +16,35 @@
     }
 
     .lesli-tabs-vertical-list {
-        @apply flex w-full flex-col border-r border-neutral-200;
+        @apply flex w-full flex-col gap-1;
     }
 
     .lesli-tabs-horizontal-list {
-        @apply flex min-w-max border-b border-neutral-200;
+        @apply inline-flex min-w-max items-center gap-1 rounded-lg border border-neutral-200 bg-neutral-50 p-1;
     }
 
     .lesli-tabs-tab {
-        @apply inline-flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap px-4 py-2.5 text-sm font-medium transition-colors duration-150 focus:outline-none focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset;
+        @apply inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-md px-3 py-1 text-[0.8125rem] font-medium leading-5 motion-safe:transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary pointer-coarse:min-h-11;
     }
 
     .lesli-tabs-vertical-tab {
-        @apply -mr-px w-full border-r-2 text-left;
+        @apply w-full break-words text-left;
     }
 
     .lesli-tabs-horizontal-tab {
-        @apply -mb-px justify-center border-b-2;
+        @apply justify-center whitespace-nowrap;
     }
 
     .lesli-tabs-active {
-        @apply border-primary text-primary-strong;
+        @apply bg-primary-soft text-primary-strong ring-1 ring-inset ring-primary-muted;
     }
 
     .lesli-tabs-inactive {
-        @apply border-transparent text-neutral-500 hover:text-neutral-700;
+        @apply text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900;
     }
 
     .lesli-tabs-icon {
-        @apply text-xl leading-none;
+        @apply text-lg! leading-none;
     }
 
     .lesli-tabs-content {
@@ -52,6 +52,12 @@
     }
 
     .lesli-tabs-horizontal-content {
-        @apply pt-5;
+        @apply pt-4;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .lesli-tabs[role="tabpanel"] {
+            transition: none !important;
+        }
     }
 }

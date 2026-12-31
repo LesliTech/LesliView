@@ -20,6 +20,9 @@ navigation. Use `Components::Header` for the heading inside an individual page.
     <% header.with_logo do %>
         <%= image_tag "logo.svg", alt: "Application" %>
     <% end %>
+    <% header.with_shortcuts do %>
+        <%= link_to "Reports", reports_path, data: { turbo_frame: "_top" } %>
+    <% end %>
     <% header.with_navigation do %>
         <li><%= link_to "Settings", settings_path %></li>
     <% end %>

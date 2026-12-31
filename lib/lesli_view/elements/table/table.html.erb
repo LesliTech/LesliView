@@ -1,4 +1,5 @@
-<div class="lesli-table-container">
+<div class="lesli-table-container" tabindex="0"
+    <% if caption.present? %>role="region" aria-label="<%= caption %>"<% end %>>
     <table id="<%= id %>" class="<%= table_classes %>">
         <% if caption.present? %>
             <caption class="lesli-table-accessible-label"><%= caption %></caption>

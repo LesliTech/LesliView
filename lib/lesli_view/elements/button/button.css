@@ -32,326 +32,159 @@ Building a better future, one line of code at a time.
 
 
 @layer components {
-    .lesli-button:hover {
-        cursor: pointer;
-    }
-    .lesli-button {
-        @apply
-            cursor-pointer
-            inline-flex
-            items-center
-            justify-center
-            gap-2
-            border
-            rounded-lg
-            h-10
-            px-4
-            text-sm
-            font-medium
-            whitespace-nowrap
-            transition-colors
-            duration-150
-            focus:outline-none
-            focus-visible:ring-2
-            focus-visible:ring-offset-2
-            disabled:pointer-events-none
-            disabled:opacity-50;
+    .lesli-button,
+    .lesli-form-button {
+        --control-size: 2.25rem;
+        @apply inline-flex min-h-[var(--control-size)] cursor-pointer items-center justify-center gap-1.5 rounded-md border border-neutral-300 bg-white px-3 py-1 text-sm font-medium text-neutral-800;
+        @apply motion-safe:transition-colors hover:bg-neutral-50 active:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
     }
 
-    .lesli-button.is-small {
-        @apply
-            h-8
-            rounded-md
-            px-3
-            text-xs;
+    :is(.lesli-button, .lesli-form-button).is-extra-small {
+        --control-size: 1.5rem;
+        @apply gap-1 rounded px-2 py-0 text-xs;
+    }
+
+    :is(.lesli-button, .lesli-form-button).is-small {
+        --control-size: 2rem;
+        @apply px-2 text-[0.8125rem] leading-5;
+    }
+
+    :is(.lesli-button, .lesli-form-button).is-medium {
+        --control-size: 2.5rem;
+        @apply px-4;
+    }
+
+    :is(.lesli-button, .lesli-form-button).is-large {
+        --control-size: 2.75rem;
+        @apply px-5;
     }
 
     .lesli-button.is-icon-only {
-        @apply
-            w-10
-            px-0;
+        @apply w-[var(--control-size)] shrink-0 p-0;
     }
 
-    .lesli-button.is-icon-only.is-small {
-        @apply
-            w-8
-            px-0;
+    @media (pointer: coarse) {
+        .lesli-button, .lesli-form-button {
+            min-height: max(2.75rem, var(--control-size));
+        }
+
+        .lesli-button.is-icon-only {
+            width: max(2.75rem, var(--control-size));
+        }
     }
 
     .lesli-button.is-loading {
-        @apply
-            pointer-events-none
-            cursor-wait
-            opacity-80;
+        @apply pointer-events-none cursor-wait;
     }
 
     .lesli-button.is-loading::before {
-        width: 1rem;
-        height: 1rem;
+        @apply size-4 shrink-0 rounded-full border-2 border-current border-r-transparent;
         content: "";
-        border: 2px solid currentColor;
-        border-right-color: transparent;
-        border-radius: 9999px;
-        animation: lesli-button-spin .65s linear infinite;
+
+        @media (prefers-reduced-motion: no-preference) {
+            animation: lesli-button-spin .65s linear infinite;
+        }
     }
 
-    /*
-     * Solid variants
-     */
-
-    .lesli-button.is-primary {
-        @apply
-            border-primary
-            bg-primary
-            text-white
-            hover:border-primary-strong
-            hover:bg-primary-strong
-            focus-visible:ring-primary;
+    .lesli-button.is-icon-only.is-loading .lesli-icon {
+        @apply hidden;
     }
 
-    .lesli-button.is-info {
-        @apply
-            border-info-500
-            bg-info-500
-            text-white
-            hover:border-info-600
-            hover:bg-info-600
-            focus-visible:ring-info-500;
+    :is(.lesli-button, .lesli-form-button):is(:disabled, [aria-disabled="true"]):not(.is-loading) {
+        @apply pointer-events-none opacity-60;
     }
 
-    .lesli-button.is-success {
-        @apply
-            border-success-500
-            bg-success-500
-            text-white
-            hover:border-success-600
-            hover:bg-success-600
-            focus-visible:ring-success-500;
+    .lesli-form-button.is-fullwidth {
+        @apply w-full;
     }
 
-    .lesli-button.is-warning {
-        @apply
-            border-warning-500
-            bg-warning-500
-            text-warning-900
-            hover:border-warning-600
-            hover:bg-warning-600
-            focus-visible:ring-warning-500;
+    :is(.lesli-button, .lesli-form-button).is-primary {
+        @apply border-primary bg-primary text-white hover:border-primary-strong hover:bg-primary-strong active:bg-primary-strong active:ring-2 active:ring-inset active:ring-neutral-900/25;
     }
-
-    .lesli-button.is-danger {
-        @apply
-            border-danger-500
-            bg-danger-500
-            text-white
-            hover:border-danger-600
-            hover:bg-danger-600
-            focus-visible:ring-danger-500;
-    }
-
-    /*
-     * Light variants
-     *
-     * These must come after solid variants.
-     */
 
     .lesli-button.is-primary.is-light {
-        @apply
-            border-primary-soft
-            bg-primary-soft
-            text-primary-strong
-            hover:border-primary-muted
-            hover:bg-primary-soft
-            focus-visible:ring-primary;
+        @apply border-transparent bg-primary-soft text-primary-strong hover:bg-primary-muted active:bg-primary-muted active:border-primary-muted;
+    }
+
+    .lesli-button.is-primary.is-outlined {
+        @apply border-primary-muted bg-transparent text-primary-strong hover:border-primary hover:bg-primary-soft active:bg-primary-muted;
+    }
+
+    :is(.lesli-button, .lesli-form-button).is-info {
+        @apply border-info-500 bg-info-500 text-white hover:border-info-600 hover:bg-info-600 active:bg-info-700;
     }
 
     .lesli-button.is-info.is-light {
-        @apply
-            border-info-100
-            bg-info-50
-            text-info-700
-            hover:border-info-200
-            hover:bg-info-100
-            focus-visible:ring-info-500;
-    }
-
-    .lesli-button.is-success.is-light {
-        @apply
-            border-success-100
-            bg-success-50
-            text-success-700
-            hover:border-success-200
-            hover:bg-success-100
-            focus-visible:ring-success-500;
-    }
-
-    .lesli-button.is-warning.is-light {
-        @apply
-            border-warning-100
-            bg-warning-50
-            text-warning-700
-            hover:border-warning-200
-            hover:bg-warning-100
-            focus-visible:ring-warning-500;
-    }
-
-    .lesli-button.is-danger.is-light {
-        @apply
-            border-danger-100
-            bg-danger-50
-            text-danger-700
-            hover:border-danger-200
-            hover:bg-danger-100
-            focus-visible:ring-danger-500;
-    }
-
-    /*
-     * Outlined variants
-     *
-     * These must come after solid and light variants.
-     */
-
-    .lesli-button.is-primary.is-outlined {
-        @apply
-            border-primary-muted
-            bg-transparent
-            text-primary-strong
-            hover:border-primary
-            hover:bg-primary-soft
-            focus-visible:ring-primary;
+        @apply border-transparent bg-info-50 text-info-800 hover:bg-info-100 active:bg-info-100 active:border-info-300;
     }
 
     .lesli-button.is-info.is-outlined {
-        @apply
-            border-info-300
-            bg-transparent
-            text-info-700
-            hover:border-info-400
-            hover:bg-info-50
-            focus-visible:ring-info-500;
+        @apply border-info-300 bg-transparent text-info-800 hover:border-info hover:bg-info-50 active:bg-info-100;
+    }
+
+    :is(.lesli-button, .lesli-form-button).is-success {
+        @apply border-success-500 bg-success-500 text-white hover:border-success-600 hover:bg-success-600 active:bg-success-700;
+    }
+
+    .lesli-button.is-success.is-light {
+        @apply border-transparent bg-success-50 text-success-800 hover:bg-success-100 active:bg-success-100 active:border-success-300;
     }
 
     .lesli-button.is-success.is-outlined {
-        @apply
-            border-success-300
-            bg-transparent
-            text-success-700
-            hover:border-success-400
-            hover:bg-success-50
-            focus-visible:ring-success-500;
+        @apply border-success-300 bg-transparent text-success-800 hover:border-success hover:bg-success-50 active:bg-success-100;
+    }
+
+    :is(.lesli-button, .lesli-form-button).is-warning {
+        @apply border-warning-500 bg-warning-500 text-warning-900 hover:border-warning-600 hover:bg-warning-600 active:bg-warning-400;
+    }
+
+    .lesli-button.is-warning.is-light {
+        @apply border-transparent bg-warning-50 text-warning-800 hover:bg-warning-100 active:bg-warning-100 active:border-warning-300;
     }
 
     .lesli-button.is-warning.is-outlined {
-        @apply
-            border-warning-300
-            bg-transparent
-            text-warning-700
-            hover:border-warning-400
-            hover:bg-warning-50
-            focus-visible:ring-warning-500;
+        @apply border-warning-300 bg-transparent text-warning-800 hover:border-warning hover:bg-warning-50 active:bg-warning-100;
+    }
+
+    :is(.lesli-button, .lesli-form-button).is-danger {
+        @apply border-danger-500 bg-danger-500 text-white hover:border-danger-600 hover:bg-danger-600 active:bg-danger-700;
+    }
+
+    .lesli-button.is-danger.is-light {
+        @apply border-transparent bg-danger-50 text-danger-800 hover:bg-danger-100 active:bg-danger-100 active:border-danger-300;
     }
 
     .lesli-button.is-danger.is-outlined {
-        @apply
-            border-danger-300
-            bg-transparent
-            text-danger-700
-            hover:border-danger-400
-            hover:bg-danger-50
-            focus-visible:ring-danger-500;
+        @apply border-danger-300 bg-transparent text-danger-800 hover:border-danger hover:bg-danger-50 active:bg-danger-100;
     }
 
-    /*
-     * Optional: light + outlined
-     */
+    .lesli-icon, .lesli-form-button-icon {
+        @apply inline-flex size-[1.125rem] shrink-0 items-center justify-center text-lg leading-none;
+    }
 
-    .lesli-button.is-light.is-outlined {
-        @apply
-            bg-transparent;
+    .lesli-icon.is-small, .lesli-button.is-small .lesli-icon {
+        @apply size-4 text-base leading-none;
+    }
+
+    .lesli-button.is-extra-small .lesli-icon {
+        @apply size-3.5 text-sm leading-none;
+    }
+
+    .lesli-icon.is-medium, .lesli-button.is-large .lesli-icon {
+        @apply size-5 text-xl leading-none;
+    }
+
+    .lesli-icon.is-large {
+        @apply size-6 text-2xl leading-none;
+    }
+
+    /* LesliAssets sets a fixed size on the material icon font. */
+    .lesli-icon :is(.material-symbols, .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp),
+    .lesli-form-button-icon .material-symbols {
+        font-size: inherit !important;
     }
 }
 
 @keyframes lesli-button-spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-
-
-@layer components {
-    .lesli-icon {
-        @apply
-            inline-flex
-            items-center
-            justify-center
-            shrink-0
-            h-6
-            w-6
-            text-[1.5rem]
-            leading-none;
-    }
-
-    .lesli-icon.is-small {
-        @apply
-            h-4
-            w-4
-            text-[1rem];
-    }
-
-    .lesli-icon.is-medium {
-        @apply
-            h-8
-            w-8
-            text-[2rem];
-    }
-
-    .lesli-icon.is-large {
-        @apply
-            h-12
-            w-12
-            text-[3rem];
-    }
-
-    .lesli-icon .material-symbols,
-    .lesli-icon .material-symbols-outlined,
-    .lesli-icon .material-symbols-rounded,
-    .lesli-icon .material-symbols-sharp {
-        @apply
-            block
-            text-inherit
-            leading-none;
-    }
-
-    /*
-     * Button-specific icon sizing.
-     * This keeps icons visually balanced inside .lesli-button.
-     */
-    .lesli-button .lesli-icon {
-        @apply
-            h-5
-            w-5
-            text-[1.25rem];
-    }
-
-    .lesli-button.is-small .lesli-icon {
-        @apply
-            h-4
-            w-4
-            text-[1rem];
-    }
-
-    .lesli-button.is-icon-only .lesli-icon {
-        @apply
-            h-5
-            w-5
-            text-[1.25rem];
-    }
-
-    .lesli-button.is-icon-only.is-small .lesli-icon {
-        @apply
-            h-4
-            w-4
-            text-[1rem];
-    }
+    to { transform: rotate(360deg); }
 }

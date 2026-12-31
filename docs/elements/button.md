@@ -22,6 +22,14 @@ same LesliView stylesheet. No additional stylesheet request is needed.
 The stylesheet uses unprefixed Tailwind utilities inside `@apply`. Only the
 component selectors are published; runtime theme values remain in LesliAssets.
 
+## Size and interaction
+
+Default buttons and form controls have a 36 px minimum height and 6 px corners.
+Use `small: true` for a 32 px row action. The existing `css_class:` option accepts
+`is-extra-small` (24 px), `is-medium` (40 px) and `is-large` (44 px).
+Icon-only buttons match the height of their size. Coarse pointers get a
+44 px minimum target. Loading keeps its busy indicator with reduced motion.
+
 ## Rendering modes
 
 | Options | Output | Use |

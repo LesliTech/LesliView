@@ -1,14 +1,14 @@
 @layer components {
     .lesli-engine-spec-header {
-        @apply mb-4 border-b border-neutral-300 pb-3;
+        @apply mb-4 border-b border-neutral-200 pb-3;
     }
 
     .lesli-engine-spec-title {
-        @apply text-xl font-semibold text-neutral-800;
+        @apply text-lg font-semibold text-neutral-800;
     }
 
     .lesli-engine-spec-summary {
-        @apply mt-1 text-xl leading-7 text-neutral-600;
+        @apply mt-1 text-sm leading-5 text-neutral-600;
     }
 
     .lesli-engine-spec-list {
@@ -16,15 +16,15 @@
     }
 
     .lesli-engine-spec-item {
-        @apply ml-1.5 flex items-center gap-2 text-[1.1rem] text-neutral-600;
+        @apply flex items-center gap-2 text-sm text-neutral-600;
     }
 
     .lesli-engine-spec-icon {
-        @apply shrink-0 text-2xl leading-none text-neutral-400;
+        @apply shrink-0 text-lg! leading-none text-neutral-600;
     }
 
     .lesli-engine-spec-details {
-        @apply ml-1.5 flex min-w-0 items-center gap-2 text-[1.1rem] text-neutral-600;
+        @apply flex min-w-0 items-center gap-2 text-sm text-neutral-600;
     }
 
     .lesli-engine-spec-value {
@@ -32,6 +32,6 @@
     }
 
     .lesli-engine-spec-link {
-        @apply font-sans text-[var(--lesli-color-primary)] underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--lesli-color-primary)];
+        @apply text-primary underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
     }
 }

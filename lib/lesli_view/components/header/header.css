@@ -1,33 +1,33 @@
 @layer components {
     .lesli-header {
-        @apply mx-auto mt-16 mb-12 grid w-full grid-cols-[minmax(0,1fr)_auto] items-start gap-5;
+        @apply mx-auto mt-11 mb-9 flex w-full flex-wrap items-start justify-between gap-4;
     }
 
     .lesli-header-text {
-        @apply min-w-0;
+        @apply min-w-0 max-w-full break-words;
     }
 
     .lesli-header-heading {
-        @apply flex items-center gap-4;
+        @apply flex items-center gap-3.5;
     }
 
     .lesli-header-back {
-        @apply inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-primary bg-white text-primary-strong shadow-sm transition hover:bg-primary-soft hover:text-primary-strong focus:outline-none focus:ring-2 focus:ring-primary/30;
+        @apply inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-neutral-300 bg-white text-neutral-700 motion-safe:transition-colors hover:bg-neutral-50 hover:text-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
     }
 
     .lesli-header-back-icon {
-        @apply text-[26px] leading-none;
+        @apply text-[1.375rem]! leading-none;
     }
 
     .lesli-header-title {
-        @apply text-3xl sm:text-4xl tracking-tight text-neutral-700;
+        @apply text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900;
     }
 
     .lesli-header-subtitle {
-        @apply text-sm leading-6 sm:text-base mt-2 max-w-2xl text-neutral-500;
+        @apply mt-1.5 max-w-2xl text-sm leading-5.5 sm:text-[0.9375rem] text-neutral-600;
     }
 
     .lesli-header-actions {
-        @apply flex flex-wrap items-start justify-self-end gap-3;
+        @apply flex min-w-0 flex-wrap items-start gap-2.5;
     }
 }

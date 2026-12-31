@@ -1,14 +1,14 @@
 @layer components {
     .lesli-empty-state {
-        @apply px-6 py-10 sm:py-12 flex w-full flex-col items-center justify-center text-center;
+        @apply px-4 py-6 sm:py-8 flex w-full flex-col items-center justify-center text-center;
     }
 
     .lesli-empty-state-illustration {
-        @apply mb-5 flex h-36 w-36 items-center justify-center rounded-full bg-neutral-100/80 sm:h-40 sm:w-40;
+        @apply mb-3 flex size-14 items-center justify-center rounded-full bg-neutral-50;
     }
 
     .lesli-empty-state-icon {
-        @apply h-28 w-28 text-neutral-300 sm:h-32 sm:w-32;
+        @apply size-9 text-neutral-500;
     }
 
     .lesli-empty-state-title {
@@ -16,10 +16,10 @@
     }
 
     .lesli-empty-state-description {
-        @apply mt-2 max-w-md text-sm leading-6 text-neutral-500;
+        @apply mt-2 max-w-md text-sm leading-6 text-neutral-600;
     }
 
     .lesli-empty-state-actions {
-        @apply mt-6 flex flex-wrap items-center justify-center gap-3;
+        @apply mt-4 flex flex-wrap items-center justify-center gap-2;
     }
 }

@@ -1,6 +1,6 @@
 @layer components {
     .lesli-attachment {
-        @apply flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-xl border border-neutral-200 bg-white p-4;
+        @apply flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-lg border border-neutral-200 bg-white p-4;
     }
 
     .lesli-attachment-details {
@@ -8,7 +8,7 @@
     }
 
     .lesli-attachment-icon {
-        @apply shrink-0 text-3xl text-[var(--lesli-color-primary)];
+        @apply shrink-0 text-2xl! text-primary;
     }
 
     .lesli-attachment-text {
@@ -20,19 +20,19 @@
     }
 
     .lesli-attachment-metadata {
-        @apply mt-1 text-xs text-neutral-500;
+        @apply mt-1 text-xs text-neutral-600;
     }
 
     .lesli-attachment-actions {
-        @apply flex shrink-0 items-center gap-2;
+        @apply flex flex-wrap items-center gap-2;
     }
 
     .lesli-attachment-download {
-        @apply inline-flex items-center gap-2 rounded-lg border border-neutral-300 px-3 py-2 text-sm font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--lesli-color-primary)];
+        @apply inline-flex items-center gap-2 min-h-9 pointer-coarse:min-h-11 rounded-md border border-neutral-300 px-3 py-1 text-sm font-medium text-neutral-700 motion-safe:transition-colors hover:border-neutral-400 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary;
     }
 
     .lesli-attachment-remove {
-        @apply inline-flex items-center rounded-lg px-3 py-2 text-sm font-medium text-danger-600 transition-colors hover:bg-danger-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger-500/40;
+        @apply inline-flex items-center min-h-9 pointer-coarse:min-h-11 rounded-md px-3 py-1 text-sm font-medium text-danger-600 motion-safe:transition-colors hover:bg-danger-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger-600;
     }
 
     .lesli-attachment-remove-form {

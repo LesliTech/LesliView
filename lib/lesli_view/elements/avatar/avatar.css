@@ -1,6 +1,6 @@
 @layer components {
     .lesli-avatar {
-        @apply flex shrink-0 items-center justify-center overflow-hidden rounded-full border-[0.1px] border-neutral-400 bg-neutral-100;
+        @apply flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-neutral-200 bg-neutral-100;
     }
 
     .lesli-avatar-image {
@@ -8,29 +8,29 @@
     }
 
     .lesli-avatar-initials {
-        @apply font-bold text-neutral-700;
+        @apply font-semibold text-neutral-700;
     }
     .lesli-avatar-small-text {
-        @apply text-xl;
+        @apply text-sm;
     }
 
     .lesli-avatar-small {
-        @apply size-[60px];
+        @apply size-10;
     }
 
     .lesli-avatar-medium-text {
-        @apply text-[2rem];
+        @apply text-2xl;
     }
 
     .lesli-avatar-medium {
-        @apply size-[120px];
+        @apply size-20;
     }
 
     .lesli-avatar-large-text {
-        @apply text-5xl;
+        @apply text-4xl;
     }
 
     .lesli-avatar-large {
-        @apply size-[180px];
+        @apply size-32;
     }
 }

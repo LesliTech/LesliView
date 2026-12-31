@@ -1,6 +1,6 @@
 @layer components {
     .lesli-error {
-        @apply px-4 py-24 sm:px-6 sm:py-36;
+        @apply px-4 py-8 sm:px-6 sm:py-12;
     }
 
     .lesli-error-content {
@@ -8,15 +8,15 @@
     }
 
     .lesli-error-illustration {
-        @apply mb-6;
+        @apply mb-4;
     }
 
     .lesli-error-icon {
-        @apply text-[8rem]! leading-none;
+        @apply text-5xl! leading-none;
     }
 
     .lesli-error-title {
-        @apply mb-4 text-[2rem] font-semibold leading-tight text-foreground;
+        @apply mb-2 text-2xl font-semibold leading-tight text-foreground;
     }
 
     .lesli-error.is-danger .lesli-error-title,
@@ -25,11 +25,11 @@
     }
 
     .lesli-error-message {
-        @apply text-[1.4rem] font-light leading-relaxed text-neutral-700;
+        @apply text-sm leading-6 text-neutral-700;
     }
 
     .lesli-error-details {
-        @apply mx-auto mt-6 max-w-xl rounded-lg border border-neutral-200 bg-white p-5 text-sm text-neutral-600 shadow-sm;
+        @apply mx-auto mt-6 max-w-xl rounded-lg border border-neutral-200 bg-white p-5 text-sm text-neutral-600;
     }
 
     .lesli-error-details ul {

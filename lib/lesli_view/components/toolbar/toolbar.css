@@ -1,8 +1,6 @@
-/* Tailwind styles for LesliView::Components::Toolbar. */
-
 @layer components {
     .lesli-toolbar {
-        @apply mb-6 flex w-full flex-wrap items-center gap-2;
+        @apply mb-4 flex w-full flex-wrap items-center gap-2;
     }
 
     .lesli-toolbar__form {
@@ -10,49 +8,49 @@
     }
 
     .lesli-toolbar__search {
-        @apply relative min-w-0 flex-[1_1_14rem];
+        @apply relative min-w-0 flex-[1_1_12rem];
     }
 
-    .lesli-toolbar__input {
-        @apply block h-10 w-full rounded-lg border border-neutral-300 bg-white py-2 pl-10 pr-10 text-sm text-neutral-900 outline-none transition placeholder:text-neutral-400 hover:border-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary/10;
+    .lesli-toolbar__form:has(.lesli-toolbar__filters) .lesli-toolbar__search {
+        @apply max-sm:basis-full;
+    }
+
+    .lesli-toolbar__search .lesli-toolbar__input {
+        @apply pl-9 text-ellipsis;
+    }
+
+    .lesli-toolbar__search:has(.lesli-toolbar__clear) .lesli-toolbar__input {
+        @apply pr-10 pointer-coarse:pr-11;
     }
 
     .lesli-toolbar__search-icon {
-        @apply pointer-events-none absolute inset-y-0 left-3 flex items-center text-neutral-400;
-    }
-
-    .lesli-toolbar__search-icon .material-symbols {
-        @apply text-lg leading-none;
+        @apply pointer-events-none absolute inset-y-0 left-3 flex items-center text-neutral-500;
     }
 
     .lesli-toolbar__clear {
-        @apply absolute right-1.5 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-neutral-400 transition hover:bg-neutral-100 hover:text-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30;
-    }
-
-    .lesli-toolbar__clear .material-symbols {
-        @apply text-lg leading-none;
+        @apply absolute right-1 top-1/2 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded text-neutral-600 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-primary pointer-coarse:size-9;
     }
 
     .lesli-toolbar__filters {
-        @apply flex max-w-full flex-wrap items-center gap-2;
+        @apply flex min-w-0 max-w-full flex-wrap items-center gap-2 max-sm:flex-1;
     }
 
-    .lesli-toolbar__filters select,
-    .lesli-toolbar__filters input {
-        @apply h-10 min-w-0 max-w-full rounded-lg border border-neutral-300 bg-white px-3 text-sm text-neutral-700 outline-none transition hover:border-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary/10;
+    .lesli-toolbar__filters :is(select, input:not([type="checkbox"], [type="radio"])) {
+        @apply max-sm:flex-1;
     }
 
     .lesli-toolbar__submit {
-        @apply inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-neutral-300 bg-white text-neutral-500 transition hover:border-primary-muted hover:bg-primary-soft hover:text-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20;
+        @apply inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md border border-neutral-300 bg-white text-neutral-700 motion-safe:transition-colors hover:border-primary-muted hover:bg-primary-soft hover:text-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary pointer-coarse:size-11;
     }
 
-    .lesli-toolbar__submit .material-symbols {
-        @apply text-xl leading-none;
+    .lesli-toolbar :is(.lesli-toolbar__submit, .lesli-toolbar__search-icon, .lesli-toolbar__clear) .material-symbols {
+        @apply text-lg! leading-none;
     }
 
     .lesli-toolbar__actions {
         @apply ml-auto flex max-w-full flex-wrap items-center justify-end gap-2;
     }
+
     .lesli-toolbar-accessible-label {
         @apply sr-only;
     }

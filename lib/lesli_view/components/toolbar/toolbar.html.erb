@@ -1,5 +1,5 @@
 <section class="lesli-toolbar" aria-label="<%= search_label %>">
-    <%= form_with(url: form_url, method: :get, local: true, class: "lesli-toolbar__form", role: "search") do %>
+    <%= form_with(url: form_url, method: :get, local: true, class: "lesli-toolbar__form", html: { role: "search" }) do %>
         <div class="lesli-toolbar__search">
             <%= label_tag(search_name, search_label, class: "lesli-toolbar-accessible-label") %>
 

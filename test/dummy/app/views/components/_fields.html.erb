@@ -1,0 +1,7 @@
+<%= form_with scope: scope, url: components_path, method: :get, builder: LesliView::Forms::Builder do |form| %>
+  <%= form.field_control_text :client, placeholder: "Client name", icon: "person" %>
+  <%= form.field_control_select :currency, [["USD", "USD"], ["GTQ", "GTQ"]], humanize: false %>
+  <%= form.field_control_email :email, value: "example", category: :danger, message: "Enter a valid email address.", aria: { invalid: true } %>
+  <%= form.field_control_checkbox :receipt, label: "Send receipt" %>
+  <%= form.field_control_textarea :notes, placeholder: "Payment terms" %>
+<% end %>

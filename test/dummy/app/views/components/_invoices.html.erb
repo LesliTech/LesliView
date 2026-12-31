@@ -1,0 +1,25 @@
+<%= render LesliView::Components::Toolbar.new("Search client or invoice") do |bar| %>
+  <% bar.with_filters do %>
+    <%= select_tag :status, options_for_select(@statuses.keys, params[:status]), include_blank: "All statuses", aria: { label: "Status" } %>
+  <% end %>
+<% end %>
+
+<%= render LesliView::Elements::Table.new(caption: "Invoices", columns: [
+  { label: "Client" }, { label: "Invoice" }, { label: "Due date" }, { label: "Status" },
+  { label: "Amount", align: :right }, { label: "Actions", align: :right }
+]) do |table| %>
+  <% @invoices.each do |(client, status, amount), index| %>
+    <% table.with_row do |row| %>
+      <% row.with_cell do %><strong><%= client %></strong><small>Account <%= 205 + index %></small><% end %>
+      <% row.with_cell do %>INV-<%= 1048 - index %><% end %>
+      <% row.with_cell do %>Dec <%= 28 - index %>, 2026<% end %>
+      <% row.with_cell do %><mark class="is-<%= @statuses.fetch(status) %>"><%= status %></mark><% end %>
+      <% row.with_cell(align: :right) do %><%= number_to_currency(amount) %><% end %>
+      <% row.with_cell(align: :right) do %>
+        <%= render LesliView::Elements::Button.new(icon: "visibility", small: true, solid: false,
+          aria_label: "View invoice for #{client}", url: components_path(search: 1048 - index)) %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>
+<%= render LesliView::Elements::Pagination.new(@pagination) %>

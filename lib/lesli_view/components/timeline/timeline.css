@@ -1,6 +1,6 @@
 @layer components {
     .lesli-timeline {
-        @apply py-6;
+        @apply py-4;
     }
 
     .lesli-timeline-list {
@@ -8,15 +8,15 @@
     }
 
     .lesli-timeline-entry {
-        @apply grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-4 md:grid-cols-[minmax(8rem,auto)_1.5rem_minmax(0,1fr)] md:gap-x-6;
+        @apply grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3 md:grid-cols-[minmax(8rem,auto)_1.5rem_minmax(0,1fr)] md:gap-x-4;
     }
 
     .lesli-timeline-date {
-        @apply col-start-2 mb-2 md:col-start-1 md:row-start-1 md:mb-0 md:pt-1 md:text-right min-w-0 text-xs font-bold uppercase tracking-[0.2em] text-neutral-500;
+        @apply col-start-2 mb-2 md:col-start-1 md:row-start-1 md:mb-0 md:pt-1 md:text-right min-w-0 text-xs font-medium text-neutral-600;
     }
 
     .lesli-timeline-actor {
-        @apply mt-1 block font-normal normal-case tracking-normal text-neutral-400;
+        @apply mt-1 block font-normal normal-case tracking-normal text-neutral-600;
     }
 
     .lesli-timeline-marker {
@@ -24,7 +24,7 @@
     }
 
     .lesli-timeline-icon {
-        @apply relative z-10 bg-white text-xl leading-none text-[var(--lesli-color-primary)];
+        @apply relative z-10 bg-white text-xl! leading-none text-primary;
     }
 
     .lesli-timeline-connector {
@@ -32,7 +32,7 @@
     }
 
     .lesli-timeline-content {
-        @apply col-start-2 row-start-2 md:col-start-3 md:row-start-1 min-w-0 pb-10;
+        @apply col-start-2 row-start-2 md:col-start-3 md:row-start-1 min-w-0 pb-6;
     }
 
     .lesli-timeline-title {

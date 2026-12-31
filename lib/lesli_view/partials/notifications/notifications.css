@@ -4,7 +4,12 @@
     }
 
     .lesli-notifications-message {
-        @apply my-1 break-words rounded-lg border-2 px-4 py-3 text-center text-sm font-medium shadow-sm;
+        @apply my-1 break-words rounded-lg border px-4 py-3 text-center text-sm font-medium shadow-md;
+        animation: lesli-view-notification-fade-out 5s forwards;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation-timing-function: step-end;
+        }
     }
 
     .lesli-notifications-message.is-info {
@@ -25,10 +30,6 @@
 
     .lesli-notifications-message.is-neutral {
         @apply border-neutral-300 bg-neutral-50 text-neutral-900;
-    }
-
-    .lesli-notifications-message {
-        animation: lesli-view-notification-fade-out 5s forwards;
     }
 }
 

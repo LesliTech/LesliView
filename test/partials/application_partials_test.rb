@@ -67,10 +67,12 @@ class ApplicationPartialsTest < Minitest::Test
             ]
         )
         header.with_logo { "Logo" }
+        header.with_shortcuts { "Host links" }
         header.with_navigation { "Module links" }
         document = Nokogiri::HTML.fragment(header.render_in(view_context))
 
         assert_equal "/home", document.at_css(".lesli-application-header-logo-link")["href"]
+        assert document.at_css(".lesli-application-header-actions").text.strip.start_with?("Host links")
         assert_equal "99+", document.at_css(".lesli-application-header-count").text.strip
         assert_equal "page", document.at_css('a[href="/notifications"]')["aria-current"]
         assert_equal "_top", document.at_css('a[href="/notifications"]')["data-turbo-frame"]

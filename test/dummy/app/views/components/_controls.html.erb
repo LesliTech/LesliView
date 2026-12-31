@@ -1,0 +1,23 @@
+<div class="preview-columns">
+  <section>
+    <% %i[primary info success warning danger].each do |variant| %>
+      <% options = variant == :primary ? {} : { variant => true } %>
+      <div class="preview-row">
+        <% [{}, { light: true }, { solid: false }].each do |style| %>
+          <%= render LesliView::Elements::Button.new(variant.to_s.capitalize, **options, **style) %>
+        <% end %>
+      </div>
+    <% end %>
+    <div class="preview-row">
+      <button class="lesli-button" type="button">Default</button>
+      <%= render LesliView::Elements::Button.new("Disabled", disabled: true) %>
+      <%= render LesliView::Elements::Button.new("Saving", loading: true) %>
+    </div>
+    <div class="preview-row">
+      <% %w[is-extra-small is-small is-medium is-large].each do |size| %>
+        <%= render LesliView::Elements::Button.new(size.delete_prefix("is-").humanize, icon: "add", css_class: size) %>
+      <% end %>
+    </div>
+  </section>
+  <%= render "fields", scope: :sample %>
+</div>

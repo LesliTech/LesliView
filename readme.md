@@ -152,6 +152,9 @@ See the [LesliView documentation](https://www.lesli.dev/gems/view/) for componen
 
 ## Development
 
+See the [interactive component preview](docs/preview.md) for layout conventions,
+responsive behavior and a sample invoice list in the dummy host.
+
 Clone the repository and install its dependencies:
 
 ```shell

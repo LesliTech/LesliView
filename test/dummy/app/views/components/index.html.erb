@@ -1,0 +1,31 @@
+<% content_for :title, "LesliView · Components" %>
+<% content_for :head do %>
+  <%= javascript_include_tag "lesli_assets/application", defer: true %>
+<% end %>
+<%= render LesliView::Layout::Container.new("preview") do %>
+  <%= render LesliView::Components::Header.new("Invoices", "Accounts receivable · December 2026") do %>
+    <%= render LesliView::Elements::Button.new("New invoice", icon: "add", dispatch: "invoice") %>
+  <% end %>
+
+  <%= render LesliView::Components::Tabs.new do |tabs| %>
+    <% tabs.with_tab(title: "All invoices") do %>
+      <%= render "invoices" %>
+    <% end %>
+    <% tabs.with_tab(title: "Controls") do %>
+      <%= render "controls" %>
+    <% end %>
+    <% tabs.with_tab(title: "Navigation") do %>
+      <div class="preview-layout">
+        <%= render LesliView::Layout::NavigationSidebar.new(label: "Billing", items: [
+          { label: "Invoices", path: components_path, icon: "ri-file-list-3-line", count: 10, selected: true },
+          { label: "Overdue", path: components_path(status: "Overdue"), icon: "ri-time-line", count: 2 }
+        ]) %>
+        <%= render LesliView::Widgets::Count.new("Invoices", 10) %>
+      </div>
+    <% end %>
+  <% end %>
+
+  <%= render LesliView::Components::Panel.new("New invoice", "invoice") do %>
+    <%= render "fields", scope: :invoice %>
+  <% end %>
+<% end %>

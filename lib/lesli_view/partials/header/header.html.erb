@@ -5,6 +5,7 @@
             <div class="lesli-application-header-logo"><%= logo %></div>
         <% end %>
         <nav class="lesli-application-header-actions" aria-label="<%= actions_label %>">
+            <%= shortcuts %>
             <% actions.each do |action| %>
                 <%= link_to action.fetch(:url),
                     class: class_names("lesli-application-header-action",

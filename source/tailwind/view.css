@@ -80,3 +80,8 @@ Building a better future, one line of code at a time.
 @import "../../lib/lesli_view/partials/header/header.css";
 @import "../../lib/lesli_view/partials/notifications/notifications.css";
 @import "../../lib/lesli_view/partials/error/error.css";
+
+/* Match linked controls to their button counterparts despite the host's anchor font. */
+a:where(.lesli-button, .lesli-pagination-link, .lesli-table__link, .lesli-navigation-sidebar-link, .lesli-attachment-download, .lesli-engine-spec-link) {
+    font-family: "OpenSans", system-ui, sans-serif;
+}

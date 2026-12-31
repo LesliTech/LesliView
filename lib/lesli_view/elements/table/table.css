@@ -1,15 +1,10 @@
-/* Tailwind styles for LesliView::Elements::Table. */
-
 @layer components {
     .lesli-table-container {
-        @apply w-full overflow-x-auto rounded-2xl border border-neutral-200 bg-white shadow-sm;
+        @apply w-full min-w-0 overflow-x-auto rounded-lg border border-neutral-200 bg-white focus-visible:outline-2 focus-visible:outline-primary;
     }
 
     .lesli-table {
-        width: 100%;
-        min-width: 40rem;
-        border-collapse: collapse;
-        @apply text-left text-sm text-neutral-600;
+        @apply w-full min-w-[40rem] border-collapse text-left text-sm text-neutral-700;
     }
 
     .lesli-table thead {
@@ -17,32 +12,44 @@
     }
 
     .lesli-table th {
-        @apply whitespace-nowrap px-4 py-3 text-xs font-semibold uppercase tracking-wide text-neutral-600;
+        @apply whitespace-nowrap px-4 py-2 text-[0.8125rem] font-medium leading-5 text-neutral-600;
     }
 
     .lesli-table td {
-        @apply border-b border-neutral-100 px-4 py-3 align-middle;
+        @apply h-11 border-b border-neutral-100 px-4 py-2 align-middle;
     }
 
-    .lesli-table tbody tr {
-        @apply transition-colors hover:bg-primary-soft/50;
+    .lesli-table td:has(.lesli-button.is-icon-only) {
+        @apply pointer-coarse:py-1.5;
     }
 
     .lesli-table tbody tr:last-child td {
         @apply border-b-0;
     }
 
-    .lesli-table--striped tbody tr:nth-child(even) {
+    .lesli-table--striped tbody :where(tr:nth-child(even)) {
         @apply bg-neutral-50/60;
     }
 
-    .lesli-table--striped tbody tr:nth-child(even):hover {
-        @apply bg-primary-soft/70;
+    .lesli-table tbody tr:where(:has(a, button, input):not([aria-selected="true"])) {
+        @apply motion-safe:transition-colors hover:bg-neutral-100;
+    }
+
+    .lesli-table tbody tr[aria-selected="true"] {
+        @apply bg-primary-soft text-primary-strong;
+    }
+
+    .lesli-table td > strong {
+        @apply font-semibold text-neutral-900;
+    }
+
+    .lesli-table td > small {
+        @apply block text-xs leading-4 text-neutral-600;
     }
 
     .lesli-table--compact th,
     .lesli-table--compact td {
-        @apply px-3 py-2;
+        @apply h-9 px-3 py-1.5;
     }
 
     .lesli-table__cell--center {
@@ -50,7 +57,7 @@
     }
 
     .lesli-table__cell--right {
-        @apply text-right;
+        @apply text-right tabular-nums;
     }
 
     .lesli-table__cell--left {
@@ -62,32 +69,41 @@
     }
 
     .lesli-table__link {
-        @apply block px-4 py-3 text-neutral-700 transition-colors hover:text-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40;
+        @apply block px-4 py-3 text-neutral-700 motion-safe:transition-colors hover:text-primary-strong focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary;
     }
 
     .lesli-table--compact .lesli-table__link {
         @apply px-3 py-2;
     }
 
-    .lesli-table__row--danger {
-        @apply bg-danger-50 text-danger-900;
+    .lesli-table mark:is(.is-info, .is-success, .is-warning, .is-danger) {
+        @apply inline-flex items-center whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium;
     }
 
-    .lesli-table__row--warning {
-        @apply bg-warning-50 text-warning-900;
+    .lesli-table tbody .lesli-table__row--danger,
+    .lesli-table mark.is-danger {
+        @apply bg-danger-50 text-danger-800;
     }
 
-    .lesli-table__row--info {
-        @apply bg-info-50 text-info-900;
+    .lesli-table tbody .lesli-table__row--warning,
+    .lesli-table mark.is-warning {
+        @apply bg-warning-50 text-warning-800;
     }
 
-    .lesli-table__row--success {
-        @apply bg-success-50 text-success-900;
+    .lesli-table tbody .lesli-table__row--info,
+    .lesli-table mark.is-info {
+        @apply bg-info-50 text-info-800;
     }
 
-    .lesli-table__empty {
-        @apply py-12 text-center text-sm text-neutral-400;
+    .lesli-table tbody .lesli-table__row--success,
+    .lesli-table mark.is-success {
+        @apply bg-success-50 text-success-800;
     }
+
+    .lesli-table td.lesli-table__empty {
+        @apply py-6 text-center text-sm text-neutral-600;
+    }
+
     .lesli-table-accessible-label {
         @apply sr-only;
     }

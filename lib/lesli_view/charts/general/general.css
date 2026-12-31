@@ -8,7 +8,7 @@
     }
 
     .lesli-chart-heading {
-        @apply text-center text-xs font-medium text-neutral-500;
+        @apply text-center text-xs font-medium text-neutral-600;
     }
 
     .lesli-chart-title {
@@ -16,7 +16,7 @@
     }
 
     .lesli-chart-subtitle {
-        @apply mt-1 text-sm leading-5 text-neutral-500;
+        @apply mt-1 text-sm leading-5 text-neutral-600;
     }
 
     .lesli-chart-canvas {

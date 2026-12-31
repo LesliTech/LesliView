@@ -3,7 +3,11 @@
         @apply w-full p-0;
     }
 
+    .lesli-table-chart-bar {
+        @apply h-2 rounded bg-primary;
+    }
+
     .lesli-table-chart-heading {
-        @apply font-semibold text-neutral-400;
+        @apply font-medium tabular-nums text-neutral-600;
     }
 }

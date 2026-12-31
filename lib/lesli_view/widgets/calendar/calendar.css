@@ -1,6 +1,6 @@
 @layer components {
     .lesli-calendar-widget {
-        @apply p-3 sm:p-4 h-full rounded-2xl border border-neutral-200 bg-white shadow-sm;
+        @apply p-3 sm:p-4 h-full rounded-lg border border-neutral-200 bg-white;
     }
 
     .lesli-calendar-widget-weekdays {
@@ -8,7 +8,7 @@
     }
 
     .lesli-calendar-widget-weekday {
-        @apply py-0.5 text-center text-[11px] font-semibold uppercase tracking-wide text-neutral-400;
+        @apply py-0.5 text-center text-xs font-medium text-neutral-600;
     }
 
     .lesli-calendar-widget-weekday-label {
@@ -24,11 +24,11 @@
     }
 
     .lesli-calendar-widget-day {
-        @apply h-8 sm:h-9 relative flex items-center justify-center rounded-lg text-sm font-medium;
+        @apply h-8 sm:h-9 relative flex items-center justify-center rounded-md text-sm font-medium;
     }
 
     .lesli-calendar-widget-selected {
-        @apply bg-primary text-white shadow-sm;
+        @apply bg-primary text-white;
     }
 
     .lesli-calendar-widget-today {

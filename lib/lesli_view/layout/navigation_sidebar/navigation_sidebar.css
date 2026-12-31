@@ -1,6 +1,6 @@
 @layer components {
     .lesli-navigation-sidebar-link {
-        @apply flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20;
+        @apply flex min-h-11 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary;
     }
 
     .lesli-navigation-sidebar-active {
@@ -20,23 +20,23 @@
     }
 
     .lesli-navigation-sidebar-description {
-        @apply text-xs text-neutral-500;
+        @apply text-xs tabular-nums text-neutral-600;
     }
 
     .lesli-navigation-sidebar-mobile {
-        @apply block lg:hidden overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm;
+        @apply block lg:hidden overflow-hidden rounded-lg border border-neutral-200 bg-white;
     }
 
     .lesli-navigation-sidebar-summary {
-        @apply flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 text-sm font-semibold text-neutral-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-primary/20 [&::-webkit-details-marker]:hidden;
+        @apply flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 py-2.5 text-sm font-semibold text-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary [&::-webkit-details-marker]:hidden;
     }
 
     .lesli-navigation-sidebar-selected {
-        @apply flex min-w-0 items-center gap-3;
+        @apply flex min-w-0 items-center gap-2;
     }
 
     .lesli-navigation-sidebar-selected-icon {
-        @apply shrink-0 text-lg text-neutral-400;
+        @apply shrink-0 text-lg text-neutral-600;
     }
 
     .lesli-navigation-sidebar-selected-label {
@@ -44,7 +44,7 @@
     }
 
     .lesli-navigation-sidebar-chevron {
-        @apply shrink-0 text-xl text-neutral-400 transition-transform;
+        @apply shrink-0 text-xl! text-neutral-600 motion-safe:transition-transform;
     }
 
     .lesli-navigation-sidebar-mobile-content {
@@ -56,12 +56,13 @@
     }
 
     .lesli-navigation-sidebar-desktop {
-        @apply hidden lg:block rounded-xl border border-neutral-200 bg-white p-3 shadow-sm lg:sticky lg:top-4 lg:w-60 lg:shrink-0;
+        @apply hidden lg:block rounded-lg border border-neutral-200 bg-white p-2 lg:sticky lg:top-4 lg:w-60 lg:shrink-0;
     }
 
     .lesli-navigation-sidebar-heading {
-        @apply px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-neutral-500;
+        @apply px-3 py-2 text-[0.8125rem] font-medium text-neutral-600;
     }
+
     .lesli-navigation-sidebar-mobile[open] .lesli-navigation-sidebar-chevron {
         @apply rotate-180;
     }

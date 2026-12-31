@@ -1,6 +1,18 @@
 @layer components {
     .lesli-item-actions {
-        @apply p-6;
+        @apply p-4 sm:p-5 text-sm;
+    }
+
+    .lesli-item-actions-field .icon-text {
+        @apply flex min-h-9 items-center gap-2 text-left pointer-coarse:min-h-11;
+    }
+
+    .lesli-item-actions-field .material-symbols-outlined {
+        @apply text-lg! leading-none;
+    }
+
+    .lesli-items-actions-actions-action-done p {
+        @apply cursor-not-allowed text-neutral-600 line-through;
     }
 
     .lesli-item-actions-form {
@@ -8,6 +20,6 @@
     }
 
     .lesli-item-actions-field {
-        @apply mt-3 mb-3;
+        @apply my-2;
     }
 }

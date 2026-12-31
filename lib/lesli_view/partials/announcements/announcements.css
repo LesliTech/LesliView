@@ -1,14 +1,14 @@
 @layer components {
     .lesli-announcements {
-        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 mt-6 space-y-3;
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 mt-4 space-y-2;
     }
 
     .lesli-announcements-banner {
-        @apply flex items-center gap-3 rounded-lg border-2 p-4 shadow-sm;
+        @apply flex items-center gap-3 rounded-lg border px-4 py-3 text-sm;
     }
 
     .lesli-announcements-icon {
-        @apply shrink-0;
+        @apply shrink-0 text-xl!;
     }
 
     .lesli-announcements-content {
@@ -28,7 +28,7 @@
     }
 
     .lesli-announcements-dismiss {
-        @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2;
+        @apply inline-flex size-9 pointer-coarse:size-11 shrink-0 items-center justify-center rounded hover:bg-neutral-900/5 focus-visible:outline-2 focus-visible:outline-offset-2;
     }
 
     .lesli-announcements-banner.is-info {

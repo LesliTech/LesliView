@@ -1,16 +1,15 @@
-/* Tailwind styles for LesliView::Forms builders. */
-
+/* Tailwind styles for LesliView::Forms builders and toolbar controls. */
 @layer components {
     .lesli-form-field {
-        @apply mb-4;
+        @apply mb-4 min-w-0;
     }
 
     .lesli-form-label-wrapper {
-        @apply mb-2;
+        @apply mb-1;
     }
 
     .lesli-form-label {
-        @apply block text-sm font-medium leading-5 text-neutral-700;
+        @apply block text-[0.8125rem] font-medium leading-5 text-neutral-700;
     }
 
     .lesli-form-field-body {
@@ -23,63 +22,70 @@
 
     .lesli-form-input,
     .lesli-form-select,
-    .lesli-form-control textarea,
-    .lesli-form-control trix-editor {
-        @apply block w-full rounded-xl border border-neutral-300 bg-white px-3.5 py-2.5 text-sm text-neutral-900 shadow-sm outline-none transition placeholder:text-neutral-400 hover:border-neutral-400 focus:border-primary focus:ring-4 focus:ring-primary/10 disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-500 disabled:opacity-75;
+    .lesli-form-control :where(textarea, trix-editor, input[type="date"], input[type="time"], input[type="datetime-local"], input[type="number"], input[type="search"]),
+    .lesli-toolbar__input,
+    .lesli-toolbar__filters :where(select, input:not([type="checkbox"], [type="radio"], [type="hidden"])) {
+        @apply min-h-9 min-w-0 max-w-full rounded-md border border-neutral-300 bg-white px-3 py-1 text-sm leading-5 text-neutral-900;
+        @apply placeholder:text-neutral-500 motion-safe:transition-colors hover:border-neutral-400 focus:border-primary focus:outline-2 focus:outline-offset-1 focus:outline-primary/70;
+        @apply disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-600 max-sm:text-base pointer-coarse:min-h-11 pointer-coarse:text-base;
     }
 
-    .lesli-form-input,
-    .lesli-form-select {
-        @apply h-11;
+    .lesli-form-input, .lesli-form-select,
+    .lesli-form-control :where(textarea, trix-editor, input[type="date"], input[type="time"], input[type="datetime-local"], input[type="number"], input[type="search"]),
+    .lesli-toolbar__input {
+        @apply block w-full;
     }
 
     .lesli-form-control textarea,
     .lesli-form-control trix-editor {
-        @apply min-h-32 resize-y;
+        @apply min-h-24 resize-y py-2;
     }
 
     .lesli-form-select-wrapper {
         @apply relative;
     }
 
-    .lesli-form-select {
-        @apply cursor-pointer appearance-none pr-10;
+    .lesli-form-select:not([multiple]) {
+        @apply cursor-pointer appearance-none pr-9;
     }
 
-    .lesli-form-select-wrapper::after {
-        @apply pointer-events-none absolute right-3.5 top-1/2 h-2 w-2 -translate-y-2 rotate-45 border-b-2 border-r-2 border-neutral-400 content-[''];
+    .lesli-form-select-wrapper:not(:has(select[multiple]))::after {
+        @apply pointer-events-none absolute right-4 top-1/2 size-2 -translate-y-1.5 rotate-45 border-b-2 border-r-2 border-neutral-500 content-[''];
     }
 
-    .lesli-form-checkbox {
-        @apply h-4 w-4 cursor-pointer rounded border-neutral-300 accent-primary focus:ring-2 focus:ring-primary/30 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+    .lesli-form-checkbox, .lesli-form-control :where(input[type="radio"], input[type="checkbox"]) {
+        @apply size-4 shrink-0 cursor-pointer accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed;
     }
 
     .lesli-form-checkbox-label {
-        @apply inline-flex cursor-pointer items-center gap-2.5 text-sm text-neutral-600;
+        @apply inline-flex min-h-6 cursor-pointer items-center gap-2 text-sm text-neutral-700 pointer-coarse:min-h-11;
     }
 
     .lesli-form-control.has-icon .lesli-form-input,
-    .lesli-form-control.has-icon .lesli-form-select {
-        @apply pl-11;
+    .lesli-form-control.has-icon .lesli-form-select,
+    .lesli-form-control.has-icon textarea {
+        @apply pl-9;
     }
 
     .lesli-form-icon {
-        @apply pointer-events-none absolute left-3.5 top-1/2 inline-flex h-5 w-5 -translate-y-1/2 items-center justify-center text-neutral-400;
+        @apply pointer-events-none absolute left-3 top-1/2 inline-flex size-4 -translate-y-1/2 items-center justify-center text-neutral-500;
+    }
+
+    .lesli-form-control:has(textarea) .lesli-form-icon {
+        @apply top-3 translate-y-0;
     }
 
     .lesli-form-icon .material-symbols-outlined {
-        @apply text-xl leading-none;
+        @apply text-lg! leading-none;
     }
 
     .lesli-form-help {
-        @apply mt-2 text-sm leading-5 text-neutral-500;
+        @apply mt-1 text-xs leading-5 text-neutral-600;
     }
 
-    .lesli-form-field.is-danger .lesli-form-input,
-    .lesli-form-field.is-danger .lesli-form-select,
-    .lesli-form-field.is-danger textarea,
-    .lesli-form-field.is-danger trix-editor {
-        @apply border-danger-400 focus:border-danger-500 focus:ring-danger-500/10;
+    .lesli-form-field.is-danger :is(.lesli-form-input, .lesli-form-select, textarea, trix-editor),
+    .lesli-form-control [aria-invalid="true"] {
+        @apply border-danger-500 focus:outline-danger-600;
     }
 
     .lesli-form-help.is-danger {
@@ -87,7 +93,7 @@
     }
 
     .lesli-form-help.is-warning {
-        @apply text-warning-700;
+        @apply text-warning-800;
     }
 
     .lesli-form-help.is-success {
@@ -98,48 +104,23 @@
         @apply text-info-700;
     }
 
-    .lesli-form-button {
-        @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-transparent px-4 text-sm font-semibold shadow-sm transition focus:outline-none focus:ring-4 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50;
+    .lesli-image-upload-input {
+        @apply max-w-lg;
     }
 
-    .lesli-form-button.is-primary {
-        @apply bg-primary text-white hover:bg-primary-strong focus:ring-primary/20;
-    }
-
-    .lesli-form-button.is-info {
-        @apply bg-info-500 text-white hover:bg-info-600 focus:ring-info-500/20;
-    }
-
-    .lesli-form-button.is-success {
-        @apply bg-success-500 text-white hover:bg-success-600 focus:ring-success-500/20;
-    }
-
-    .lesli-form-button.is-warning {
-        @apply bg-warning-500 text-warning-900 hover:bg-warning-600 focus:ring-warning-500/20;
-    }
-
-    .lesli-form-button.is-danger {
-        @apply bg-danger-500 text-white hover:bg-danger-600 focus:ring-danger-500/20;
-    }
-
-    .lesli-form-button.is-fullwidth {
-        @apply w-full;
-    }
-
-    .lesli-form-button-icon {
-        @apply inline-flex h-5 w-5 items-center justify-center;
-    }
-
-    .lesli-form-button-icon .material-symbols {
-        @apply text-xl leading-none;
+    .lesli-image-upload-input,
+    .lesli-items-attachments-input {
+        @apply block min-h-9 w-full min-w-0 cursor-pointer rounded-md border border-neutral-300 bg-white text-sm text-neutral-700;
+        @apply focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary max-sm:text-base pointer-coarse:text-base;
+        @apply file:mr-3 file:min-h-[2.125rem] file:cursor-pointer file:border-0 file:bg-neutral-100 file:px-3 file:text-sm file:font-medium file:text-neutral-700 hover:file:bg-neutral-200 pointer-coarse:file:min-h-[2.625rem];
     }
 
     .lesli-form-fieldset {
-        @apply mb-6 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm;
+        @apply mb-6 min-w-0 rounded-lg border border-neutral-200 bg-white p-4;
     }
 
     .lesli-form-legend {
-        @apply -ml-1 mb-5 px-1 text-lg font-semibold text-neutral-800;
+        @apply -ml-1 px-1 text-base font-semibold text-neutral-800;
     }
 
     .lesli-form-fieldset.is-info {
@@ -160,11 +141,11 @@
 
     @media (min-width: 768px) {
         .lesli-form-field.is-horizontal {
-            @apply grid grid-cols-[minmax(8rem,1fr)_minmax(0,3fr)] items-start gap-5;
+            @apply grid grid-cols-[minmax(8rem,1fr)_minmax(0,3fr)] items-start gap-4;
         }
 
         .lesli-form-field.is-horizontal > .lesli-form-label-wrapper {
-            @apply mb-0 pt-2.5 text-right;
+            @apply mb-0 pt-2 text-right;
         }
 
         .lesli-form-field.is-horizontal > .lesli-form-field-body {

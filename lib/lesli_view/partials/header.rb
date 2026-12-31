@@ -6,6 +6,7 @@ module LesliView
         # Slots carry the host's branding and engine-specific navigation.
         class Header < ViewComponent::Base
             renders_one :logo
+            renders_one :shortcuts
             renders_one :navigation
 
             attr_reader :home_url, :home_label, :actions, :actions_label, :navigation_label
